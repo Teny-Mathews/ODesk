@@ -48,6 +48,8 @@ INSTALLED_APPS = [
 
     'accounts',
     'buildings',
+    'rentals',
+    'payments',
 ]
 
 

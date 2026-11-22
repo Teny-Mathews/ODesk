@@ -151,7 +151,7 @@ class BuildingBrowseDetailSerializer(serializers.ModelSerializer):
 
     amenities = serializers.StringRelatedField(many=True)
     images = BuildingImageSerializer(many=True, read_only=True)
-    office_spaces = OfficeBrowseSerializer(source='office_spaces',many=True,read_only=True)
+    office_spaces = OfficeBrowseSerializer(many=True, read_only=True)
 
     class Meta:
         model = Building
