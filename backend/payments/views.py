@@ -13,30 +13,15 @@ class PaymentCreateView(APIView):
 
     def post(self, request, rental_id):
 
-        rental = Rental.objects.filter(
-            id=rental_id,
-            office_space__building__owner=request.user,
-            status='approved'
-        ).first()
-
+        rental = Rental.objects.filter(id=rental_id,office_space__building__owner=request.user,
+                                        status='approved').first()
         if not rental:
-            return Response(
-                {'error': 'Rental not found.'},
-                status=status.HTTP_404_NOT_FOUND
-            )
-
-        serializer = PaymentSerializer(
-            data=request.data,
-            context={'rental': rental})
-
+            return Response({'error': 'Rental not found.'},status=status.HTTP_404_NOT_FOUND)
+        serializer = PaymentSerializer(data=request.data,context={'rental': rental})
         if serializer.is_valid():
             serializer.save(rental=rental)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
-
-        return Response(
-            serializer.errors,
-            status=status.HTTP_400_BAD_REQUEST
-        )
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
 
 class TenantPaymentListView(APIView):
