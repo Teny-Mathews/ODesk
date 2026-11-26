@@ -3,7 +3,9 @@ from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from django.shortcuts import get_object_or_404
-from .models import Building,OfficeSpace,BuildingImage,OfficeImage,Amenity
+from django.db.models.deletion import ProtectedError
+
+from .models import Building, OfficeSpace, BuildingImage, OfficeImage, Amenity
 from .serializers import (
     BuildingSerializer,
     OfficeSpaceSerializer,
@@ -18,9 +20,12 @@ from .serializers import (
     OfficeBrowseDetailSerializer
 )
 
+from .permissions import IsOwnerRoleForWrite
+
+
 class BuildingListCreateView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
 
     def get(self, request):
         buildings = Building.objects.filter(owner=request.user)
@@ -28,11 +33,8 @@ class BuildingListCreateView(APIView):
         return Response(serializer.data)
 
     def post(self, request):
-        if request.user.role != 'owner':
-            return Response(
-                {'error': 'Only owners can create buildings'},
-                status=status.HTTP_403_FORBIDDEN)
         serializer = BuildingSerializer(data=request.data)
+
         if serializer.is_valid():
             serializer.save(owner=request.user)
             return Response(serializer.data,status=status.HTTP_201_CREATED)
@@ -41,148 +43,123 @@ class BuildingListCreateView(APIView):
 
 class BuildingDetailView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
 
     def get_building(self, request, pk):
         return get_object_or_404(Building,id=pk,owner=request.user)
-
 
     def get(self, request, pk):
         building = self.get_building(request, pk)
         serializer = BuildingSerializer(building)
         return Response(serializer.data)
-    
 
     def put(self, request, pk):
-        if request.user.role != 'owner':
-            return Response({'error': 'Only owners can update buildings'},
-                status=status.HTTP_403_FORBIDDEN)
         building = self.get_building(request, pk)
-        serializer = BuildingSerializer(building,data=request.data)
+        serializer = BuildingSerializer(building, data=request.data)
+
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
         return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
-
 
     def patch(self, request, pk):
-        if request.user.role != 'owner':
-            return Response(
-                {'error': 'Only owners can update buildings'},
-                status=status.HTTP_403_FORBIDDEN)
         building = self.get_building(request, pk)
-        serializer = BuildingSerializer(
-            building,data=request.data,partial=True)
+        serializer = BuildingSerializer(building,data=request.data,partial=True)
+
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
         return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
-
     def delete(self, request, pk):
-        if request.user.role != 'owner':
-            return Response(
-                {'error': 'Only owners can delete buildings'},
-                status=status.HTTP_403_FORBIDDEN)
         building = self.get_building(request, pk)
-        building.delete()
-        return Response(
-            {'message': 'Building deleted successfully'},
-            status=status.HTTP_200_OK)
 
+        try:
+            building.delete()
+        except ProtectedError:
+            return Response(
+                {'error': 'Cannot delete building because office spaces are associated with it.'},
+                status=status.HTTP_409_CONFLICT)
 
+        return Response({'message': 'Building deleted successfully'},status=status.HTTP_200_OK)
 
 
 class OfficeSpaceListCreateView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
 
-    def get_building(self, building_id, user):
-        return get_object_or_404(Building, id=building_id, owner=user)
-
+    def get_building(self, request, building_id):
+        return get_object_or_404(Building,id=building_id,owner=request.user)
 
     def get(self, request, building_id):
-        building = self.get_building(building_id, request.user)
+        building = self.get_building(request, building_id)
         offices = OfficeSpace.objects.filter(building=building)
         serializer = OfficeSpaceSerializer(offices, many=True)
         return Response(serializer.data)
 
-
     def post(self, request, building_id):
-        if request.user.role != 'owner':
-            return Response({'error': 'Only owners can create offices'}, status=status.HTTP_403_FORBIDDEN)
-        building = self.get_building(building_id, request.user)
+        building = self.get_building(request, building_id)
         serializer = OfficeSpaceSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save(building=building)
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+            return Response(serializer.data,status=status.HTTP_201_CREATED)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
 
 class OfficeSpaceDetailView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
 
     def get_office(self, building_id, pk, user):
-        return get_object_or_404(
-            OfficeSpace,id=pk,building_id=building_id,building__owner=user)
-
+        return get_object_or_404(OfficeSpace,id=pk,building_id=building_id,building__owner=user)
 
     def get(self, request, building_id, pk):
         office = self.get_office(building_id, pk, request.user)
         serializer = OfficeSpaceSerializer(office)
         return Response(serializer.data)
 
-
     def put(self, request, building_id, pk):
-        if request.user.role != 'owner':
-            return Response({'error': 'Only owners can update offices'},
-                            status=status.HTTP_403_FORBIDDEN)
         office = self.get_office(building_id, pk, request.user)
         serializer = OfficeSpaceSerializer(office,data=request.data)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
     def patch(self, request, building_id, pk):
-        if request.user.role != 'owner':
-            return Response({'error': 'Only owners can update offices'}, status=status.HTTP_403_FORBIDDEN)
         office = self.get_office(building_id, pk, request.user)
         serializer = OfficeSpaceSerializer(office,data=request.data,partial=True)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
+        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
     def delete(self, request, building_id, pk):
-        if request.user.role != 'owner':
-            return Response({'error': 'Only owners can delete offices'}, status=403)
         office = self.get_office(building_id, pk, request.user)
-        office.delete()
-        return Response({'message': 'Office deleted successfully'}, status=200)
+
+        try:
+            office.delete()
+        except ProtectedError:
+            return Response(
+                {'error': 'Cannot delete office because rental records are associated with it.'},
+                status=status.HTTP_409_CONFLICT)
+        return Response({'message': 'Office deleted successfully'},status=status.HTTP_200_OK)
 
 
 class BuildingImageListCreateView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
 
     def get_building(self, building_id, user):
         return get_object_or_404(Building,id=building_id,owner=user)
 
     def get(self, request, building_id):
-
         building = self.get_building(building_id, request.user)
         images = BuildingImage.objects.filter(building=building)
         serializer = BuildingImageSerializer(images, many=True)
         return Response(serializer.data)
 
     def post(self, request, building_id):
-
-        if request.user.role != 'owner':
-            return Response(
-                {'error': 'Only owners can upload building images'},status=status.HTTP_403_FORBIDDEN)
         building = self.get_building(building_id, request.user)
         serializer = BuildingImageSerializer(data=request.data)
         if serializer.is_valid():
@@ -193,35 +170,32 @@ class BuildingImageListCreateView(APIView):
 
 class BuildingImageDetailView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
 
     def get_image(self, building_id, pk, user):
-        return get_object_or_404(
-            BuildingImage,id=pk,building_id=building_id,building__owner=user)
-    
-    
+        return get_object_or_404(BuildingImage,id=pk,building_id=building_id,building__owner=user)
+
     def get(self, request, building_id, pk):
         image = self.get_image(building_id, pk, request.user)
         serializer = BuildingImageSerializer(image)
         return Response(serializer.data)
 
-
     def delete(self, request, building_id, pk):
-        if request.user.role != 'owner':
-            return Response({'error': 'Only owners can delete building images'},status=status.HTTP_403_FORBIDDEN)
-        image = self.get_image(building_id, pk, request.user)
-        image.image.delete(save=False)
+        image = get_object_or_404(
+            BuildingImage,id=pk,building__id=building_id,building__owner=request.user)
+
         image.delete()
+
         return Response({'message': 'Building image deleted successfully'},status=status.HTTP_200_OK)
 
 
 class OfficeImageListCreateView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
 
     def get_office(self, building_id, office_id, user):
-        return get_object_or_404(OfficeSpace,id=office_id,building_id=building_id,building__owner=user)
-
+        return get_object_or_404(
+            OfficeSpace,id=office_id,building_id=building_id,building__owner=user)
 
     def get(self, request, building_id, office_id):
         office = self.get_office(building_id, office_id, request.user)
@@ -230,9 +204,6 @@ class OfficeImageListCreateView(APIView):
         return Response(serializer.data)
 
     def post(self, request, building_id, office_id):
-        if request.user.role != 'owner':
-            return Response(
-                {'error': 'Only owners can upload office images'},status=status.HTTP_403_FORBIDDEN)
         office = self.get_office(building_id, office_id, request.user)
         serializer = OfficeImageSerializer(data=request.data)
         if serializer.is_valid():
@@ -243,29 +214,41 @@ class OfficeImageListCreateView(APIView):
 
 class OfficeImageDetailView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
 
     def get_image(self, building_id, office_id, pk, user):
-        return get_object_or_404(OfficeImage,id=pk,office_space_id=office_id,
-                                office_space__building_id=building_id,office_space__building__owner=user)
-
+        return get_object_or_404(
+            OfficeImage,
+            id=pk,
+            office_space_id=office_id,
+            office_space__building_id=building_id,
+            office_space__building__owner=user
+        )
 
     def get(self, request, building_id, office_id, pk):
-        image = self.get_image(building_id, office_id, pk, request.user)
+        image = self.get_image(
+            building_id,
+            office_id,
+            pk,
+            request.user
+        )
         serializer = OfficeImageSerializer(image)
         return Response(serializer.data)
 
-
     def delete(self, request, building_id, office_id, pk):
-        if request.user.role != 'owner':
-            return Response(
-                {'error': 'Only owners can delete office images'},
-                status=status.HTTP_403_FORBIDDEN)
-        image = self.get_image(building_id, office_id, pk, request.user)
-        image.image.delete(save=False)
-        image.delete()
-        return Response({'message': 'Office image deleted successfully'},status=status.HTTP_200_OK)
+        image = self.get_image(
+            building_id,
+            office_id,
+            pk,
+            request.user
+        )
 
+        image.delete()
+
+        return Response(
+            {'message': 'Office image deleted successfully'},
+            status=status.HTTP_200_OK
+        )
 
 
 class AmenityListCreateView(APIView):
@@ -277,62 +260,81 @@ class AmenityListCreateView(APIView):
         serializer = AmenitySerializer(amenities, many=True)
         return Response(serializer.data)
 
-
     def post(self, request):
         if not request.user.is_staff:
             return Response(
                 {"detail": "Only admin can create amenities."},
-                status=status.HTTP_403_FORBIDDEN)
+                status=status.HTTP_403_FORBIDDEN
+            )
+
         serializer = AmenitySerializer(data=request.data)
+
         if serializer.is_valid():
             serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    
-    
+            return Response(
+                serializer.data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
 class BuildingAmenityView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
 
     def get_building(self, pk, user):
-        return get_object_or_404(Building,id=pk,owner=user)
-
+        return get_object_or_404(
+            Building,
+            id=pk,
+            owner=user
+        )
 
     def get(self, request, pk):
         building = self.get_building(pk, request.user)
         serializer = BuildingAmenitySerializer(building)
         return Response(serializer.data)
 
-
     def put(self, request, pk):
-        if request.user.role != 'owner':
-            return Response(
-                {'error': 'Only owners can assign building amenities'},
-                status=status.HTTP_403_FORBIDDEN)
         building = self.get_building(pk, request.user)
-        serializer = BuildingAmenitySerializer(building,data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data)
-        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
+        serializer = BuildingAmenitySerializer(
+            building,
+            data=request.data
+        )
 
-    
-    def patch(self, request, pk):
-        if request.user.role != 'owner':
-            return Response(
-                {'error': 'Only owners can update building amenities'},
-                status=status.HTTP_403_FORBIDDEN)
-        building = self.get_building(pk, request.user)
-        serializer = BuildingAmenitySerializer(building,data=request.data,partial=True)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
-        return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
-    
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    def patch(self, request, pk):
+        building = self.get_building(pk, request.user)
+        serializer = BuildingAmenitySerializer(
+            building,
+            data=request.data,
+            partial=True
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
 
 class OfficeAmenityView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
 
     def get_office(self, building_id, office_id, user):
         return get_object_or_404(
@@ -348,39 +350,58 @@ class OfficeAmenityView(APIView):
         return Response(serializer.data)
 
     def put(self, request, building_id, office_id):
-        if request.user.role != 'owner':
-            return Response(
-                {'error': 'Only owners can assign office amenities'},
-                status=status.HTTP_403_FORBIDDEN)
         office = self.get_office(building_id, office_id, request.user)
-        serializer = OfficeAmenitySerializer(office, data=request.data)
+        serializer = OfficeAmenitySerializer(
+            office,
+            data=request.data
+        )
+
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
 
     def patch(self, request, building_id, office_id):
-        if request.user.role != 'owner':
-            return Response(
-                {'error': 'Only owners can update office amenities'},
-                status=status.HTTP_403_FORBIDDEN)
         office = self.get_office(building_id, office_id, request.user)
-        serializer = OfficeAmenitySerializer(office,data=request.data,partial=True)
+        serializer = OfficeAmenitySerializer(
+            office,
+            data=request.data,
+            partial=True
+        )
+
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    
-    
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
 class BuildingBrowseView(APIView):
 
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
         buildings = Building.objects.all().order_by('-created_at')
+
+        city = request.query_params.get('city')
+        district = request.query_params.get('district')
+
+        if city:
+            buildings = buildings.filter(city__icontains=city)
+
+        if district:
+            buildings = buildings.filter(district__icontains=district)
+
         serializer = BuildingBrowseSerializer(buildings, many=True)
         return Response(serializer.data)
-    
+
 
 class BuildingBrowseDetailView(APIView):
 
@@ -390,7 +411,6 @@ class BuildingBrowseDetailView(APIView):
         building = get_object_or_404(Building, id=pk)
         serializer = BuildingBrowseDetailSerializer(building)
         return Response(serializer.data)
-    
 
 
 class OfficeBrowseView(APIView):
@@ -411,25 +431,41 @@ class OfficeBrowseView(APIView):
         # Validate numeric filters
         try:
             if min_rent is not None and float(min_rent) < 0:
-                return Response({'error': 'Minimum rent cannot be negative.'}, status=400)
+                return Response(
+                    {'error': 'Minimum rent cannot be negative.'},
+                    status=400
+                )
 
             if max_rent is not None and float(max_rent) < 0:
-                return Response({'error': 'Maximum rent cannot be negative.'}, status=400)
+                return Response(
+                    {'error': 'Maximum rent cannot be negative.'},
+                    status=400
+                )
 
             if min_area is not None and float(min_area) < 0:
-                return Response({'error': 'Minimum area cannot be negative.'}, status=400)
+                return Response(
+                    {'error': 'Minimum area cannot be negative.'},
+                    status=400
+                )
 
             if max_area is not None and float(max_area) < 0:
-                return Response({'error': 'Maximum area cannot be negative.'}, status=400)
+                return Response(
+                    {'error': 'Maximum area cannot be negative.'},
+                    status=400
+                )
 
             if min_rent is not None and max_rent is not None and float(min_rent) > float(max_rent):
-                return Response({'error': 'Minimum rent cannot be greater than maximum rent.'}, status=400)
+                return Response(
+                    {'error': 'Minimum rent cannot be greater than maximum rent.'},
+                    status=400
+                )
 
             if min_area is not None and max_area is not None and float(min_area) > float(max_area):
-                return Response({'error': 'Minimum area cannot be greater than maximum area.'}, status=400)
+                return Response(
+                    {'error': 'Minimum area cannot be greater than maximum area.'},status=400)
 
         except ValueError:
-            return Response({'error': 'Rent and area must contain valid numbers.'}, status=400)
+            return Response({'error': 'Rent and area must contain valid numbers.'},status=400)
 
         # Apply filters
         if city:
@@ -453,9 +489,7 @@ class OfficeBrowseView(APIView):
         offices = offices.order_by('-created_at')
 
         serializer = OfficeBrowseSerializer(offices, many=True)
-
         return Response(serializer.data)
-
 
 
 class OfficeBrowseDetailView(APIView):
@@ -466,6 +500,3 @@ class OfficeBrowseDetailView(APIView):
         office = get_object_or_404(OfficeSpace,id=pk,status='available')
         serializer = OfficeBrowseDetailSerializer(office)
         return Response(serializer.data)
-
-
-    

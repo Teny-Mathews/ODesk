@@ -11,8 +11,8 @@ class Rental(models.Model):
         ('rejected', 'Rejected'),
         ('cancelled', 'Cancelled'),
     ]
-    tenant = models.ForeignKey(User,on_delete=models.CASCADE,related_name='rentals')
-    office_space = models.ForeignKey(OfficeSpace,on_delete=models.CASCADE,related_name='rentals')
+    tenant = models.ForeignKey(User, on_delete=models.PROTECT, related_name='rentals')
+    office_space = models.ForeignKey(OfficeSpace, on_delete=models.PROTECT, related_name='rentals')
     start_date = models.DateField()
     duration_months = models.PositiveIntegerField()
     monthly_rent = models.DecimalField(max_digits=10, decimal_places=2)

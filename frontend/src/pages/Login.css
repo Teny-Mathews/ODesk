@@ -1,0 +1,144 @@
+
+/* Login Page */
+
+.login-page {
+    background: #f5f7f6;
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    font-size: 32px;
+    color: #183b2a;
+    margin-bottom: 10px;
+}
+
+.login-header p {
+    color: #6b7280;
+    font-size: 15px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #374151;
+    outline: none;
+    transition: 0.2s;
+}
+
+.login-field input:focus {
+    border-color: #26945f;
+    box-shadow: 0 0 0 3px rgba(38, 148, 95, 0.1);
+}
+
+.login-field input::placeholder {
+    color: #9ca3af;
+}
+
+.login-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -8px;
+}
+
+.login-options a {
+    color: #218653;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #218653;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #176b40;
+}
+
+.login-register {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.login-register p {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.login-register a {
+    color: #218653;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-register a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 500px) {
+    .login-page {
+        padding: 30px 15px;
+    }
+
+    .login-container {
+        padding: 25px 20px;
+    }
+
+    .login-header h1 {
+        font-size: 26px;
+    }
+}

@@ -22,7 +22,7 @@ class Payment(models.Model):
         ('card', 'Card'),
     ]
 
-    rental = models.ForeignKey(Rental,on_delete=models.CASCADE,related_name='payments')
+    rental = models.ForeignKey(Rental, on_delete=models.PROTECT, related_name='payments')
     payment_type = models.CharField(max_length=20,choices=PAYMENT_TYPE_CHOICES)
     amount = models.DecimalField(max_digits=10,decimal_places=2)
     due_date = models.DateField()

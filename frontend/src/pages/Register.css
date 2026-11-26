@@ -1,0 +1,141 @@
+
+/* Register Page */
+
+.register-page {
+    background: #f5f7f6;
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-header h1 {
+    font-size: 32px;
+    color: #183b2a;
+    margin-bottom: 10px;
+}
+
+.register-header p {
+    color: #6b7280;
+    font-size: 15px;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.register-row {
+    display: flex;
+    gap: 18px;
+}
+
+.register-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+}
+
+.register-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.register-field input,
+.register-field select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #374151;
+    background: #ffffff;
+    outline: none;
+    transition: 0.2s;
+}
+
+.register-field input:focus,
+.register-field select:focus {
+    border-color: #26945f;
+    box-shadow: 0 0 0 3px rgba(38, 148, 95, 0.1);
+}
+
+.register-field input::placeholder {
+    color: #9ca3af;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #218653;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background: #176b40;
+}
+
+.register-login {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.register-login p {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.register-login a {
+    color: #218653;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-login a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .register-page {
+        padding: 30px 15px;
+    }
+
+    .register-container {
+        padding: 25px 20px;
+    }
+
+    .register-header h1 {
+        font-size: 26px;
+    }
+
+    .register-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

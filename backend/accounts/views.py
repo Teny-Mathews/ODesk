@@ -5,7 +5,7 @@ from .serializers import RegisterSerializer,UserProfileSerializer
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth.password_validation import validate_password
-
+from django.db.models.deletion import ProtectedError
 
 
 class RegisterView(APIView):
@@ -37,9 +37,22 @@ class DeleteAccountView(APIView):
     permission_classes = [IsAuthenticated]
 
     def delete(self, request):
-        request.user.delete()
-        return Response({'message': 'Account deleted successfully'},
-                        status=status.HTTP_200_OK)
+        user = request.user
+        if user.role == 'owner' and user.buildings.exists():
+            return Response(
+                {'error': 'Cannot delete account while buildings exist. Please remove or archive your buildings first.'},
+                status=status.HTTP_409_CONFLICT)
+
+        if user.role == 'tenant' and user.rentals.exists():
+            return Response(
+                {'error': 'Cannot delete account while rental history exists.'},status=status.HTTP_409_CONFLICT)
+        try:
+            user.delete()
+        except ProtectedError:
+            return Response(
+                {'error': 'Account cannot be deleted because related records exist.'},
+                status=status.HTTP_409_CONFLICT)
+        return Response({'message': 'Account deleted successfully'},status=status.HTTP_200_OK)
 
 
 class ProfileView(APIView):
@@ -58,7 +71,6 @@ class UpdateProfileView(APIView):
     def patch(self, request):
         serializer = UserProfileSerializer(
             request.user,data=request.data,partial=True)
-
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)

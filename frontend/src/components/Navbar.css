@@ -1,0 +1,130 @@
+.navbar {
+    width: 100%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #172b4d;
+    text-decoration: none;
+}
+
+.navbar-logo span {
+    color: #16a34a;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.navbar-links a:hover {
+    color: #16a34a;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-login {
+    text-decoration: none;
+    color: #172b4d;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.navbar-register {
+    text-decoration: none;
+    background-color: #16a34a;
+    color: #ffffff;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.navbar-register:hover {
+    background-color: #15803d;
+}
+
+
+
+/* Tablet */
+@media (max-width: 768px) {
+    .navbar-container {
+        padding: 16px 20px;
+    }
+
+    .navbar-links {
+        gap: 18px;
+    }
+
+    .navbar-links a {
+        font-size: 14px;
+    }
+
+    .navbar-logo {
+        font-size: 24px;
+    }
+
+    .navbar-actions {
+        gap: 12px;
+    }
+
+    .navbar-register {
+        padding: 9px 14px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .navbar-container {
+        padding: 14px 16px;
+    }
+
+    .navbar-links {
+        display: none;
+    }
+
+    .navbar-logo {
+        font-size: 23px;
+    }
+
+    .navbar-actions {
+        gap: 12px;
+    }
+
+    .navbar-login {
+        font-size: 14px;
+    }
+
+    .navbar-register {
+        padding: 9px 12px;
+        font-size: 13px;
+        border-radius: 6px;
+    }
+}
