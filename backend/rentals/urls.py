@@ -17,10 +17,42 @@ Including another URLconf
 from django.urls import path
 from rentals import views
 
+
 urlpatterns = [
-    path('request/',views.RentalRequestCreateView.as_view(), name='rental-request'),
-    path('myrentals/',views.TenantRentalListView.as_view(), name='my-rentals'),
-    path('owner-requests/',views.OwnerRentalListView.as_view(), name='owner-rental-requests'),
-    path('owner-requests/<int:pk>/decision/',views.RentalApprovalView.as_view(), name='rental-approval'),
-    path('my-rentals/<int:pk>/cancel/',views.RentalCancelView.as_view(), name='rental-cancel'),
+
+    # Tenant rental request
+    path(
+        'request/',
+        views.RentalRequestCreateView.as_view(),
+        name='rental-request'
+    ),
+
+    # Tenant rental list
+    path(
+        'myrentals/',
+        views.TenantRentalListView.as_view(),
+        name='my-rentals'
+    ),
+
+    # Owner rental list
+    path(
+        'owner-requests/',
+        views.OwnerRentalListView.as_view(),
+        name='owner-rental-requests'
+    ),
+
+    # Owner approve or reject rental
+    path(
+        'owner-requests/<int:pk>/decision/',
+        views.RentalApprovalView.as_view(),
+        name='rental-approval'
+    ),
+
+    # Tenant cancel rental request
+    path(
+        'my-rentals/<int:pk>/cancel/',
+        views.RentalCancelView.as_view(),
+        name='rental-cancel'
+    ),
+
 ]

@@ -1,0 +1,163 @@
+
+/* SIGN IN PAGE */
+
+:root {
+    --signin-green: #183629;
+    --signin-green-dark: #10291F;
+    --signin-cream: #FAF8F2;
+    --signin-white: #FFFFFF;
+    --signin-beige: #EAE2D5;
+    --signin-text: #263B31;
+    --signin-muted: #718078;
+    --signin-border: #E8E9E3;
+}
+
+.signin-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background-color: var(--signin-cream);
+}
+
+/* CARD */
+
+.signin-card {
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--signin-white);
+    padding: 40px;
+    border: 1px solid var(--signin-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(24, 54, 41, 0.07);
+}
+
+.signin-card h1 {
+    text-align: center;
+    color: var(--signin-green);
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+}
+
+.signin-description {
+    text-align: center;
+    color: var(--signin-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* FORM */
+
+.signin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.signin-form-group label {
+    color: var(--signin-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.signin-form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #D8DED9;
+    border-radius: 8px;
+    background-color: var(--signin-white);
+    color: var(--signin-text);
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.signin-form-group input::placeholder {
+    color: #9AA59E;
+}
+
+.signin-form-group input:focus {
+    border-color: var(--signin-green);
+    box-shadow: 0 0 0 3px rgba(24, 54, 41, 0.09);
+}
+
+/* FORGOT PASSWORD */
+
+.signin-forgot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -5px;
+    margin-bottom: 22px;
+}
+
+.signin-forgot a {
+    text-decoration: none;
+    color: var(--signin-green);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.signin-forgot a:hover {
+    color: var(--signin-green-dark);
+    text-decoration: underline;
+}
+
+/* SIGN IN BUTTON */
+
+.signin-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--signin-green);
+    color: var(--signin-white);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.signin-btn:hover {
+    background-color: var(--signin-green-dark);
+    transform: translateY(-2px);
+}
+
+/* SIGN UP LINK */
+
+.signin-register {
+    text-align: center;
+    color: var(--signin-muted);
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.signin-register a {
+    text-decoration: none;
+    color: var(--signin-green);
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.signin-register a:hover {
+    color: var(--signin-green-dark);
+    text-decoration: underline;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .signin-card {
+        padding: 30px 22px;
+    }
+
+    .signin-card h1 {
+        font-size: 24px;
+    }
+}

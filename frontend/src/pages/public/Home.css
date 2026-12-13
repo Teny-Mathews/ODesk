@@ -1,0 +1,1115 @@
+:root {
+    --odesk-green: #183629;
+    --odesk-green-dark: #10291F;
+    --odesk-white: #FFFFFF;
+}
+
+.home-page {
+    width: 100%;
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    overflow-x: hidden;
+}
+
+.home-page * {
+    box-sizing: border-box;
+}
+
+.home-section-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.btn-arrow-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+/* SECTION HEADERS */
+
+.section-eyebrow {
+    display: inline-block;
+    color: rgba(24, 54, 41, 0.72);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.section-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.section-header-row h2,
+.section-header-centered h2 {
+    margin-top: 10px;
+    font-size: clamp(28px, 3.2vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--odesk-green);
+}
+
+.section-header-row p,
+.section-header-centered p {
+    margin-top: 12px;
+    max-width: 600px;
+    color: rgba(24, 54, 41, 0.76);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.section-header-centered {
+    text-align: center;
+    max-width: 660px;
+    margin: 0 auto 48px;
+}
+
+.section-header-centered p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--odesk-green);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid var(--odesk-green);
+    transition: opacity 0.2s ease;
+}
+
+.section-inline-link:hover {
+    opacity: 0.75;
+}
+
+/* 1. HERO SECTION */
+
+.hero-section {
+    position: relative;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    background: var(--odesk-green-dark);
+    overflow: hidden;
+}
+
+.hero-media-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-background-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        rgba(16, 41, 31, 0.92) 0%,
+        rgba(16, 41, 31, 0.8) 52%,
+        rgba(24, 54, 41, 0.56) 100%
+    );
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 96px 32px;
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--odesk-white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    margin-top: 22px;
+    color: var(--odesk-white);
+    font-size: clamp(38px, 4.8vw, 60px);
+    font-weight: 750;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+.hero-content p {
+    margin-top: 20px;
+    max-width: 580px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.hero-actions {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 28px;
+    border-radius: 6px;
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid var(--odesk-white);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-primary-btn:hover {
+    background: rgba(255, 255, 255, 0.92);
+    transform: translateY(-1px);
+}
+
+.hero-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 28px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--odesk-white);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--odesk-white);
+}
+
+/* 2. STATISTICS STRIP */
+
+.stats-strip-section {
+    background: var(--odesk-white);
+    border-bottom: 1px solid rgba(24, 54, 41, 0.12);
+    padding: 40px 0;
+}
+
+.stats-strip-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.stats-strip-intro h2 {
+    margin-top: 8px;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    color: var(--odesk-green);
+}
+
+.stats-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    gap: 28px;
+    flex: 1;
+    max-width: 680px;
+}
+
+.stat-item {
+    padding-left: 22px;
+    border-left: 2px solid rgba(24, 54, 41, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-item strong {
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--odesk-green);
+}
+
+.stat-item span {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(24, 54, 41, 0.72);
+}
+
+/* 3. WORKSPACE SOLUTIONS (HORIZONTAL CARDS) */
+
+.solutions-section {
+    padding: 88px 0;
+    background: var(--odesk-white);
+}
+
+.solutions-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.solution-card {
+    background: var(--odesk-white);
+    border: 1px solid rgba(24, 54, 41, 0.14);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.solution-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(24, 54, 41, 0.3);
+    box-shadow: 0 18px 36px rgba(16, 41, 31, 0.08);
+}
+
+.solution-card-media {
+    width: 100%;
+    height: 210px;
+    background: var(--odesk-green-dark);
+    overflow: hidden;
+}
+
+.solution-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.solution-card:hover .solution-card-media img {
+    transform: scale(1.04);
+}
+
+.solution-card-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.solution-card-body h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--odesk-green);
+}
+
+.solution-card-body p {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(24, 54, 41, 0.76);
+    flex: 1;
+}
+
+.solution-card-link {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--odesk-green);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.solution-card-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* 4. EXPLORE LOCATIONS */
+
+.locations-section {
+    padding: 88px 0;
+    background: rgba(24, 54, 41, 0.04);
+    border-top: 1px solid rgba(24, 54, 41, 0.08);
+    border-bottom: 1px solid rgba(24, 54, 41, 0.08);
+}
+
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.location-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--odesk-white);
+    border: 1px solid rgba(24, 54, 41, 0.14);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--odesk-green);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.location-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(16, 41, 31, 0.09);
+}
+
+.location-card-media {
+    position: relative;
+    height: 210px;
+    background: rgba(24, 54, 41, 0.08);
+    overflow: hidden;
+}
+
+.location-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.location-card:hover .location-card-media img {
+    transform: scale(1.04);
+}
+
+.location-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(16, 41, 31, 0) 40%,
+        rgba(16, 41, 31, 0.35) 100%
+    );
+}
+
+.location-card-placeholder,
+.featured-card-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24, 54, 41, 0.07);
+    color: rgba(24, 54, 41, 0.45);
+}
+
+.placeholder-icon {
+    width: 44px;
+    height: 44px;
+}
+
+.location-card-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+.location-pin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(24, 54, 41, 0.72);
+}
+
+.location-pin-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.location-card-heading h3 {
+    margin-top: 6px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--odesk-green);
+}
+
+.location-card-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(24, 54, 41, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.location-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(24, 54, 41, 0.78);
+}
+
+.location-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--odesk-green);
+    flex-shrink: 0;
+}
+
+/* 5. FEATURED WORKSPACES */
+
+.featured-section {
+    padding: 88px 0;
+    background: var(--odesk-white);
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.featured-card {
+    background: var(--odesk-white);
+    border: 1px solid rgba(24, 54, 41, 0.14);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.featured-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(16, 41, 31, 0.09);
+}
+
+.featured-card-media {
+    position: relative;
+    height: 220px;
+    background: rgba(24, 54, 41, 0.06);
+    overflow: hidden;
+}
+
+.featured-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.featured-card:hover .featured-card-media img {
+    transform: scale(1.04);
+}
+
+.featured-availability-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.featured-card-content {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.featured-building-name {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(24, 54, 41, 0.72);
+}
+
+.featured-card-top h3 {
+    margin-top: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--odesk-green);
+}
+
+.featured-location {
+    margin-top: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    color: rgba(24, 54, 41, 0.76);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.featured-meta-icon {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.featured-metrics {
+    margin-top: 18px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(24, 54, 41, 0.1);
+    border-bottom: 1px solid rgba(24, 54, 41, 0.1);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.featured-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.featured-metric small {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(24, 54, 41, 0.65);
+}
+
+.featured-metric strong {
+    font-size: 16px;
+    font-weight: 750;
+    color: var(--odesk-green);
+}
+
+.featured-metric strong span {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(24, 54, 41, 0.7);
+}
+
+.featured-link {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 6px;
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.featured-link:hover {
+    background: var(--odesk-green-dark);
+}
+
+/* LOADING / EMPTY / ERROR STATES */
+
+.home-state-box {
+    padding: 44px 28px;
+    border: 1px solid rgba(24, 54, 41, 0.14);
+    border-radius: 12px;
+    background: var(--odesk-white);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.home-state-box p {
+    color: rgba(24, 54, 41, 0.8);
+    font-size: 15px;
+}
+
+.home-retry-btn {
+    padding: 11px 22px;
+    border-radius: 6px;
+    border: 1.5px solid var(--odesk-green);
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.home-retry-btn:hover {
+    background: var(--odesk-green-dark);
+}
+
+/* 6. SPOTLIGHT PROMOTIONAL BANNER */
+
+.spotlight-banner-section {
+    padding: 20px 0 88px;
+    background: var(--odesk-white);
+}
+
+.spotlight-banner {
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+    border-radius: 16px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: stretch;
+}
+
+.spotlight-banner-content {
+    padding: 56px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.spotlight-eyebrow {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.spotlight-banner-content h2 {
+    margin-top: 14px;
+    color: var(--odesk-white);
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.spotlight-banner-content p {
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 520px;
+}
+
+.spotlight-meta {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.spotlight-actions {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.spotlight-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 6px;
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1.5px solid var(--odesk-white);
+    transition: background-color 0.2s ease;
+}
+
+.spotlight-primary-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.spotlight-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--odesk-white);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.spotlight-secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--odesk-white);
+}
+
+.spotlight-banner-media {
+    position: relative;
+    min-height: 360px;
+    background: var(--odesk-green-dark);
+}
+
+.spotlight-banner-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.spotlight-media-fallback {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.spotlight-fallback-mark {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: rgba(16, 41, 31, 0.85);
+    color: var(--odesk-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spotlight-fallback-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* 7. WHY CHOOSE ODESK */
+
+.why-section {
+    padding: 88px 0;
+    background: rgba(24, 54, 41, 0.04);
+    border-top: 1px solid rgba(24, 54, 41, 0.08);
+    border-bottom: 1px solid rgba(24, 54, 41, 0.08);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.why-card {
+    padding: 32px;
+    background: var(--odesk-white);
+    border: 1px solid rgba(24, 54, 41, 0.12);
+    border-radius: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(16, 41, 31, 0.08);
+}
+
+.why-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: rgba(24, 54, 41, 0.08);
+    color: var(--odesk-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.why-icon-svg {
+    width: 24px;
+    height: 24px;
+}
+
+.why-card h3 {
+    margin-top: 20px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--odesk-green);
+}
+
+.why-card p {
+    margin-top: 10px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(24, 54, 41, 0.76);
+}
+
+/* 8. HOW ODESK WORKS */
+
+.how-section {
+    padding: 88px 0;
+    background: var(--odesk-white);
+}
+
+.how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.how-card {
+    padding: 34px;
+    border: 1px solid rgba(24, 54, 41, 0.14);
+    border-radius: 12px;
+    background: var(--odesk-white);
+}
+
+.how-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.how-card h3 {
+    margin-top: 22px;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--odesk-green);
+}
+
+.how-card p {
+    margin-top: 10px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(24, 54, 41, 0.76);
+}
+
+/* 9. BOTTOM PROMOTIONAL CTA */
+
+.home-cta-section {
+    padding: 0 0 88px;
+    background: var(--odesk-white);
+}
+
+.home-cta-box {
+    background: var(--odesk-green-dark);
+    color: var(--odesk-white);
+    border-radius: 16px;
+    padding: 56px 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.home-cta-copy {
+    max-width: 620px;
+}
+
+.home-cta-copy h2 {
+    margin-top: 12px;
+    color: var(--odesk-white);
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.home-cta-copy p {
+    margin-top: 14px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.home-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.home-page a:focus-visible,
+.home-page button:focus-visible {
+    outline: 2px solid var(--odesk-green);
+    outline-offset: 3px;
+}
+
+.hero-section a:focus-visible,
+.spotlight-banner a:focus-visible,
+.home-cta-box a:focus-visible {
+    outline: 2px solid var(--odesk-white);
+    outline-offset: 3px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1080px) {
+    .solutions-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .locations-grid,
+    .featured-grid,
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .spotlight-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .spotlight-banner-media {
+        min-height: 300px;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+    .home-section-container,
+    .stats-strip-container,
+    .hero-inner {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .hero-section {
+        min-height: 520px;
+    }
+
+    .hero-inner {
+        padding-top: 68px;
+        padding-bottom: 68px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .stats-strip-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        max-width: 100%;
+    }
+
+    .stat-item {
+        padding-left: 16px;
+    }
+
+    .section-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 28px;
+    }
+
+    .solutions-section,
+    .locations-section,
+    .featured-section,
+    .why-section,
+    .how-section {
+        padding: 64px 0;
+    }
+
+    .spotlight-banner-section,
+    .home-cta-section {
+        padding-bottom: 64px;
+    }
+
+    .solutions-row {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding-bottom: 8px;
+    }
+
+    .solution-card {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+    }
+
+    .locations-grid,
+    .featured-grid,
+    .why-grid,
+    .how-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .spotlight-banner-content,
+    .home-cta-box {
+        padding: 36px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-actions,
+    .spotlight-actions,
+    .home-cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .hero-primary-btn,
+    .hero-secondary-btn,
+    .spotlight-primary-btn,
+    .spotlight-secondary-btn {
+        justify-content: center;
+        width: 100%;
+    }
+}

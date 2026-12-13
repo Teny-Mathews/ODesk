@@ -18,8 +18,27 @@ from django.urls import path
 from payments import views
 
 urlpatterns = [
-    path('create/<int:rental_id>/', views.PaymentCreateView.as_view(), name='payment-create'),
-    path('tenant/', views.TenantPaymentListView.as_view(), name='tenant-payments'),
-    path('owner/', views.OwnerPaymentListView.as_view(), name='owner-payments'),
-    path('update/<int:payment_id>/', views.PaymentUpdateView.as_view(), name='payment-update'),
+    path(
+        'create/<int:rental_id>/',
+        views.PaymentCreateView.as_view(),
+        name='payment-create'
+    ),
+
+    path(
+        'tenant/',
+        views.TenantPaymentListView.as_view(),
+        name='tenant-payments'
+    ),
+
+    path(
+        'owner/',
+        views.OwnerPaymentListView.as_view(),
+        name='owner-payments'
+    ),
+
+    path(
+        'update/<int:payment_id>/',
+        views.PaymentUpdateView.as_view(),
+        name='payment-update'
+    ),
 ]

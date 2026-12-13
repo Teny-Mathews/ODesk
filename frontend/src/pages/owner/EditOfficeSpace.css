@@ -1,0 +1,853 @@
+
+/* ========================================
+   PAGE
+======================================== */
+
+.edit-office-space-page {
+    min-height: 100vh;
+    padding: 22px 28px 35px;
+    background: transparent;
+    color: #183629;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.edit-office-space-header {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.edit-office-space-eyebrow {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin: 0 0 7px;
+}
+
+.edit-office-space-header h1 {
+    color: #183629;
+    font-size: 29px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.edit-office-space-header p:last-child {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 14px;
+    margin: 0;
+}
+
+.edit-office-back-btn {
+    background: #FFFFFF;
+    border: 1.5px solid #183629;
+    color: #183629;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.edit-office-back-btn:hover {
+    background: #183629;
+    border-color: #FFFFFF;
+}
+
+/* ========================================
+   SELECTED BUILDING
+======================================== */
+
+.edit-selected-building-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    max-width: 1200px;
+    margin: 0 auto 18px;
+    padding: 17px 21px;
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(16, 41, 31, 0.035);
+    box-sizing: border-box;
+}
+
+.edit-selected-building-icon {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24, 54, 41, 0.08);
+    border-radius: 11px;
+    font-size: 26px;
+}
+
+.edit-selected-building-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.edit-selected-building-label {
+    display: block;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin-bottom: 5px;
+}
+
+.edit-selected-building-info h2 {
+    color: #183629;
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.edit-selected-building-location {
+    color: #183629;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.edit-selected-building-address {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 12px;
+    margin: 0;
+}
+
+.edit-selected-building-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* ========================================
+   MAIN CARD
+======================================== */
+
+.edit-office-space-card {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(16, 41, 31, 0.045);
+}
+
+.edit-office-space-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 19px 25px;
+    border-bottom: 1px solid rgba(24, 54, 41, 0.14);
+}
+
+.edit-office-space-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24, 54, 41, 0.08);
+    border-radius: 11px;
+    font-size: 23px;
+}
+
+.edit-office-space-card-header h2 {
+    color: #183629;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.edit-office-space-card-header p {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 12px;
+    margin: 0;
+}
+
+/* ========================================
+   ERROR
+======================================== */
+
+.edit-office-space-error {
+    margin: 17px 25px 0;
+    padding: 12px 14px;
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: pre-line;
+}
+
+/* ========================================
+   FORM LAYOUT
+======================================== */
+
+.edit-office-space-card form {
+    padding: 20px 25px 0;
+}
+
+.edit-office-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.edit-office-form-left,
+.edit-office-form-right {
+    min-width: 0;
+}
+
+.edit-office-form-section {
+    padding: 17px;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 12px;
+    background: #FFFFFF;
+    margin-bottom: 17px;
+}
+
+.edit-office-form-right .edit-office-form-section {
+    background: rgba(24, 54, 41, 0.04);
+    border-color: rgba(24, 54, 41, 0.24);
+}
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.edit-office-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(24, 54, 41, 0.24);
+}
+
+.edit-office-section-number {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.edit-office-section-heading h3 {
+    color: #183629;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0 0 3px;
+}
+
+.edit-office-section-heading p {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 11px;
+    margin: 0;
+}
+
+/* ========================================
+   FORM FIELDS
+======================================== */
+
+.edit-office-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 17px;
+    row-gap: 14px;
+}
+
+.edit-office-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.edit-office-form-group label {
+    color: #183629;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.edit-office-form-group label span {
+    color: #183629;
+}
+
+.edit-office-form-group input,
+.edit-office-form-group select,
+.edit-office-form-group textarea {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #183629;
+    font-family: inherit;
+    font-size: 12px;
+    box-sizing: border-box;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.edit-office-form-group input:focus,
+.edit-office-form-group select:focus,
+.edit-office-form-group textarea:focus {
+    border-color: #183629;
+    box-shadow: 0 0 0 3px rgba(16, 41, 31, 0.08);
+}
+
+.edit-office-form-group input::placeholder,
+.edit-office-form-group textarea::placeholder {
+    color: rgba(24, 54, 41, 0.58);
+}
+
+.edit-office-form-group select {
+    cursor: pointer;
+}
+
+.edit-office-form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.edit-office-description-group {
+    grid-column: 1 / -1;
+}
+
+.edit-office-description-count {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 10px;
+    text-align: right;
+}
+
+/* ========================================
+   OFFICE AMENITIES
+======================================== */
+
+.edit-office-amenities-section {
+    background: rgba(24, 54, 41, 0.04);
+}
+
+.edit-office-amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.edit-office-amenity-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 9px 11px;
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+.edit-office-amenity-option:hover {
+    border-color: #10291F;
+    background: rgba(24, 54, 41, 0.04);
+}
+
+.edit-office-amenity-option.selected {
+    background: rgba(24, 54, 41, 0.08);
+    border-color: #183629;
+}
+
+.edit-office-amenity-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.edit-office-amenity-check {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #183629;
+    border-radius: 4px;
+    color: transparent;
+    font-size: 11px;
+    font-weight: 800;
+    background: #FFFFFF;
+}
+
+.edit-office-amenity-option.selected .edit-office-amenity-check {
+    background: #183629;
+    border-color: #183629;
+    color: #FFFFFF;
+}
+
+.edit-office-amenity-name {
+    color: #183629;
+    font-size: 12px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.edit-office-amenities-message {
+    padding: 14px;
+    background: #FFFFFF;
+    border: 1px dashed rgba(24, 54, 41, 0.24);
+    border-radius: 8px;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 12px;
+    text-align: center;
+}
+
+.edit-office-amenities-error {
+    color: #183629;
+    border-color: #183629;
+    background: rgba(24, 54, 41, 0.04);
+}
+
+.edit-office-amenities-hint {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 10px;
+    margin: 11px 0 0;
+}
+
+/* ========================================
+   EXISTING IMAGES
+======================================== */
+
+.edit-office-existing-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.edit-office-existing-image {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 8px;
+}
+
+.edit-office-existing-image img {
+    display: block;
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.edit-office-delete-image {
+    width: 100%;
+    padding: 9px 7px;
+    background: rgba(24, 54, 41, 0.08);
+    border: none;
+    color: #183629;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.edit-office-delete-image:hover {
+    background: rgba(24, 54, 41, 0.08);
+}
+
+.edit-office-delete-image:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.edit-office-image-empty,
+.edit-office-new-image-empty {
+    padding: 20px 10px;
+    border: 1px dashed rgba(24, 54, 41, 0.24);
+    border-radius: 8px;
+    text-align: center;
+    color: rgba(24, 54, 41, 0.74);
+}
+
+.edit-office-image-empty span,
+.edit-office-new-image-empty span {
+    font-size: 27px;
+    color: rgba(24, 54, 41, 0.74);
+}
+
+.edit-office-image-empty p,
+.edit-office-new-image-empty p {
+    font-size: 11px;
+    margin: 5px 0 0;
+}
+
+/* ========================================
+   IMAGE UPLOAD
+======================================== */
+
+.edit-office-upload-area input[type="file"] {
+    display: none;
+}
+
+.edit-office-upload-area label {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1.5px dashed #183629;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+.edit-office-upload-area label:hover {
+    background: rgba(24, 54, 41, 0.08);
+    border-color: #10291F;
+}
+
+.edit-office-upload-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #183629;
+    background: rgba(24, 54, 41, 0.08);
+    border-radius: 50%;
+}
+
+.edit-office-upload-icon svg {
+    width: 29px;
+    height: 29px;
+}
+
+.edit-office-upload-area label strong {
+    color: #183629;
+    font-size: 13px;
+}
+
+.edit-office-upload-area label > span:not(.edit-office-upload-icon) {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 12px;
+}
+
+.edit-office-upload-area label small {
+    color: rgba(24, 54, 41, 0.58);
+    font-size: 10px;
+}
+
+/* ========================================
+   NEW IMAGE PREVIEWS
+======================================== */
+
+.edit-office-image-preview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.edit-office-image-preview-item {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 8px;
+}
+
+.edit-office-image-preview-item img {
+    display: block;
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+}
+
+.edit-office-image-preview-item > span {
+    display: block;
+    padding: 7px;
+    color: #183629;
+    font-size: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.edit-office-image-remove {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(16, 41, 31, 0.9);
+    color: #FFFFFF;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.edit-office-image-remove:hover {
+    background: #10291F;
+}
+
+.edit-office-new-image-empty {
+    margin-top: 13px;
+}
+
+.edit-office-upload-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 14px;
+    padding: 12px;
+    background: rgba(24, 54, 41, 0.08);
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 8px;
+    color: #183629;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.edit-office-upload-note span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    border-radius: 50%;
+    background: #183629;
+    color: #FFFFFF;
+    font-size: 11px;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.edit-office-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 0;
+    margin-top: 3px;
+    border-top: 1px solid rgba(24, 54, 41, 0.24);
+}
+
+.edit-office-cancel-btn,
+.edit-office-submit-btn {
+    min-height: 43px;
+    padding: 11px 21px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.edit-office-cancel-btn {
+    background: #FFFFFF;
+    border: 1.5px solid #183629;
+    color: #183629;
+
+    border-radius: 8px;}
+
+.edit-office-cancel-btn:hover {
+    background: #183629;
+
+    color: #FFFFFF;}
+
+.edit-office-submit-btn {
+    background: #183629;
+    border: 1px solid #183629;
+    color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(16, 41, 31, 0.13);
+}
+
+.edit-office-submit-btn:hover {
+    background: #10291F;
+    border-color: #10291F;
+}
+
+.edit-office-cancel-btn:disabled,
+.edit-office-submit-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   LOADING
+======================================== */
+
+.edit-office-loading {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: #183629;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.edit-office-loader {
+    width: 34px;
+    height: 34px;
+    border: 3px solid rgba(24, 54, 41, 0.24);
+    border-top-color: #183629;
+    border-radius: 50%;
+    animation: editOfficeSpin 0.8s linear infinite;
+}
+
+@keyframes editOfficeSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 950px) {
+
+    .edit-office-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-office-form-right .edit-office-form-section {
+        background: #FFFFFF;
+    }
+
+    .edit-office-upload-area label {
+        min-height: 175px;
+    }
+
+    .edit-office-image-preview {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .edit-office-space-page {
+        padding: 18px 14px;
+    }
+
+    .edit-office-space-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .edit-office-space-header h1 {
+        font-size: 25px;
+    }
+
+    .edit-office-back-btn {
+        width: 100%;
+    }
+
+    .edit-selected-building-card {
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .edit-selected-building-badge {
+        margin-left: 0;
+    }
+
+    .edit-office-space-card form {
+        padding: 15px 14px 0;
+    }
+
+    .edit-office-space-card-header {
+        padding: 16px;
+    }
+
+    .edit-office-space-error {
+        margin: 14px 14px 0;
+    }
+
+    .edit-office-form-section {
+        padding: 13px;
+    }
+
+    .edit-office-form-grid {
+        grid-template-columns: 1fr;
+        row-gap: 13px;
+    }
+
+    .edit-office-description-group {
+        grid-column: auto;
+    }
+
+    .edit-office-amenities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .edit-office-image-preview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .edit-office-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .edit-office-cancel-btn,
+    .edit-office-submit-btn {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .edit-office-amenities-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

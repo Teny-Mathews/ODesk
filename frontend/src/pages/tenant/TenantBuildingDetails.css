@@ -1,0 +1,25 @@
+
+@import '../owner/OwnerBuildingDetails.css';
+
+/* Tenant-specific adjustments */
+
+.owner-building-back-btn {
+    min-height: 40px;
+}
+
+.owner-building-active-label {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.owner-building-stat-card h2 {
+    font-size: 19px;
+}
+
+.owner-building-office-view-btn {
+    background: #183629;
+}
+
+.owner-building-office-view-btn:hover {
+    background: #10291F;
+}

@@ -1,0 +1,244 @@
+
+@import '../owner/OfficeDetails.css';
+
+/* TENANT OFFICE DETAILS */
+
+.tenant-office-details-page {
+    color: #183629;
+}
+
+/* BACK BUTTON */
+
+.tenant-office-details-page .office-details-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* BOTTOM GRID */
+
+.tenant-office-details-page .office-details-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* BUILDING DETAILS CARD */
+
+.tenant-office-details-page .office-details-building-panel {
+    min-height: 0;
+    padding: 18px 20px;
+    box-sizing: border-box;
+}
+
+.tenant-office-details-page .office-details-building-content {
+    align-items: center;
+    gap: 12px;
+}
+
+.tenant-office-details-page .office-details-building-image {
+    width: 85px;
+    height: 75px;
+    flex-shrink: 0;
+}
+
+.tenant-office-details-page .office-details-view-building-btn {
+    flex-shrink: 0;
+}
+
+/* RENT OFFICE CARD */
+
+.tenant-office-explore {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    min-height: 0;
+    padding: 18px 20px;
+    box-sizing: border-box;
+    background: rgba(24, 54, 41, 0.08);
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 15px;
+}
+
+/* RENT ICON */
+
+.tenant-office-rent-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #183629;
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* RENT CONTENT */
+
+.tenant-office-rent-content {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+}
+
+.tenant-office-rent-label {
+    display: block;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 5px;
+}
+
+.tenant-office-rent-content h2 {
+    color: #183629;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.35;
+    margin: 0 0 5px;
+}
+
+.tenant-office-rent-content p {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+/* RENT PRICE */
+
+.tenant-office-rent-price {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.tenant-office-rent-price strong {
+    color: #183629;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.tenant-office-rent-price span {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 11px;
+}
+
+/* RENT BUTTON */
+
+.tenant-office-rent-btn {
+    width: 100%;
+    min-height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 15px;
+    background: #183629;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.tenant-office-rent-btn:hover:not(:disabled) {
+    background: #10291F;
+    transform: translateY(-2px);
+}
+
+.tenant-office-rent-btn span {
+    font-size: 17px;
+}
+
+.tenant-office-rent-btn:disabled {
+    background: #183629;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* RESPONSIVE - TABLET */
+
+@media (max-width: 900px) {
+
+    .tenant-office-details-page .office-details-bottom-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tenant-office-details-page .office-details-building-panel,
+    .tenant-office-details-page .tenant-office-explore {
+        padding: 18px;
+    }
+}
+
+/* RESPONSIVE - MOBILE */
+
+@media (max-width: 650px) {
+
+    .tenant-office-details-page .office-details-topbar {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .tenant-office-details-page .office-details-back-btn {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .tenant-office-details-page .office-details-top-actions {
+        justify-content: flex-end;
+    }
+
+    .tenant-office-details-page .office-details-status {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+    .tenant-office-details-page .office-details-building-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tenant-office-details-page .office-details-building-image {
+        width: 100%;
+        height: 120px;
+    }
+
+    .tenant-office-details-page .office-details-view-building-btn {
+        width: 100%;
+    }
+
+    .tenant-office-details-page .office-details-building-panel {
+        padding: 16px;
+    }
+
+    .tenant-office-explore {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .tenant-office-rent-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        font-size: 18px;
+    }
+
+    .tenant-office-rent-content h2 {
+        font-size: 16px;
+    }
+
+    .tenant-office-rent-content p {
+        font-size: 11px;
+    }
+}

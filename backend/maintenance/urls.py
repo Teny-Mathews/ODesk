@@ -21,6 +21,7 @@ urlpatterns = [
     path('create/',views.MaintenanceCreateView.as_view(), name='maintenance-create'),
     path('my-requests/',views.TenantMaintenanceListView.as_view(), name='tenant-maintenance-list'),
     path('owner-requests/',views.OwnerMaintenanceListView.as_view(), name='owner-maintenance-list'),
+    path('detail/<int:pk>/',views.MaintenanceDetailView.as_view(), name='maintenance-detail'),
     path('update/<int:pk>/',views.MaintenanceUpdateView.as_view(), name='maintenance-update'),
     path('cancel/<int:pk>/',views.TenantMaintenanceCancelView.as_view(), name='maintenance-cancel'),
 ]

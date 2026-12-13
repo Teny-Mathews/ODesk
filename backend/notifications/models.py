@@ -8,6 +8,7 @@ class Notification(models.Model):
         ('rental', 'Rental'),
         ('payment', 'Payment'),
         ('maintenance', 'Maintenance'),
+        ('review', 'Review'),
         ('system', 'System'),
     )
 

@@ -1,0 +1,372 @@
+
+/* ABOUT PAGE */
+
+:root {
+    --about-green: #183629;
+    --about-green-dark: #10291F;
+    --about-cream: #FAF8F2;
+    --about-white: #FFFFFF;
+    --about-beige: #EAE2D5;
+    --about-text: #263B31;
+    --about-muted: #718078;
+    --about-border: #E8E9E3;
+}
+
+.about-page {
+    background-color: var(--about-white);
+}
+
+/* Common */
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 90px 40px;
+}
+
+.about-tag {
+    display: inline-block;
+    color: var(--about-green);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+/* Hero */
+
+.about-hero {
+    padding: 100px 40px;
+    background-color: var(--about-cream);
+    text-align: center;
+}
+
+.about-hero-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.about-hero h1 {
+    font-size: 54px;
+    line-height: 1.2;
+    color: var(--about-green);
+    margin-bottom: 24px;
+}
+
+.about-hero h1 span {
+    color: var(--about-green);
+}
+
+.about-hero p {
+    max-width: 680px;
+    margin: 0 auto 32px;
+    color: var(--about-muted);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.about-hero-button {
+    display: inline-block;
+    padding: 15px 28px;
+    background-color: var(--about-green);
+    color: var(--about-white);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.about-hero-button:hover {
+    background-color: var(--about-green-dark);
+    transform: translateY(-2px);
+}
+
+/* Intro */
+
+.about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-intro-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.about-intro-content h2 {
+    font-size: 38px;
+    color: var(--about-green);
+    line-height: 1.3;
+    margin-bottom: 24px;
+}
+
+.about-intro-content p {
+    color: var(--about-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Mission */
+
+.about-mission {
+    padding: 90px 40px;
+    background-color: var(--about-green);
+    text-align: center;
+}
+
+.about-mission-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-mission h2 {
+    color: var(--about-white);
+    font-size: 42px;
+    line-height: 1.3;
+    margin-bottom: 24px;
+}
+
+.about-mission p {
+    color: var(--about-cream);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Offer */
+
+.about-section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.about-section-heading h2 {
+    color: var(--about-green);
+    font-size: 40px;
+    margin-bottom: 16px;
+}
+
+.about-section-heading p {
+    color: var(--about-muted);
+    font-size: 16px;
+}
+
+.about-offer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.about-offer-card {
+    padding: 32px;
+    border: 1px solid var(--about-border);
+    border-radius: 14px;
+    background-color: var(--about-white);
+    transition: 0.3s;
+}
+
+.about-offer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(24, 54, 41, 0.08);
+}
+
+.about-offer-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--about-cream);
+    color: var(--about-green);
+    border-radius: 12px;
+    font-size: 26px;
+    margin-bottom: 24px;
+}
+
+.about-offer-card h3 {
+    color: var(--about-green);
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.about-offer-card p {
+    color: var(--about-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Why ODesk */
+
+.about-why {
+    background-color: var(--about-cream);
+    padding: 90px 40px;
+}
+
+.about-why-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.about-why-text h2 {
+    color: var(--about-green);
+    font-size: 40px;
+    line-height: 1.3;
+    margin-bottom: 22px;
+}
+
+.about-why-text p {
+    color: var(--about-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.about-why-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.about-why-item {
+    display: flex;
+    gap: 24px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--about-border);
+}
+
+.about-why-item > span {
+    color: var(--about-green);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.about-why-item h3 {
+    color: var(--about-green);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.about-why-item p {
+    color: var(--about-muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* CTA */
+
+.about-cta {
+    padding: 85px 30px;
+    text-align: center;
+    background-color: var(--about-white);
+}
+
+.about-cta h2 {
+    color: var(--about-green);
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+.about-cta p {
+    color: var(--about-muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.about-cta-button {
+    display: inline-block;
+    background-color: var(--about-green);
+    color: var(--about-white);
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.about-cta-button:hover {
+    background-color: var(--about-green-dark);
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .about-intro {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-intro-image img {
+        height: 350px;
+    }
+
+    .about-offer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-why-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-hero h1 {
+        font-size: 44px;
+    }
+}
+
+@media (max-width: 600px) {
+    .section-container {
+        padding: 60px 22px;
+    }
+
+    .about-hero {
+        padding: 70px 22px;
+    }
+
+    .about-hero h1 {
+        font-size: 34px;
+    }
+
+    .about-hero p {
+        font-size: 15px;
+    }
+
+    .about-intro-image img {
+        height: 260px;
+    }
+
+    .about-intro-content h2,
+    .about-mission h2,
+    .about-section-heading h2,
+    .about-why-text h2,
+    .about-cta h2 {
+        font-size: 30px;
+    }
+
+    .about-mission {
+        padding: 65px 22px;
+    }
+
+    .about-offer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-offer-card {
+        padding: 25px;
+    }
+
+    .about-why {
+        padding: 65px 22px;
+    }
+
+    .about-cta {
+        padding: 65px 22px;
+    }
+}

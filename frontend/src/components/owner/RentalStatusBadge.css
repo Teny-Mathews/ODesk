@@ -1,0 +1,38 @@
+.owner-rental-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.owner-rental-status-badge.pending {
+    background: #F3EAD7;
+    color: #76591E;
+}
+
+.owner-rental-status-badge.approved {
+    background: #E0ECE4;
+    color: #183629;
+}
+
+.owner-rental-status-badge.rejected,
+.owner-rental-status-badge.cancelled {
+    background: #F1E1DD;
+    color: #773F35;
+}
+
+.owner-rental-status-badge.completed {
+    background: #EAE2D5;
+    color: #526259;
+}
+
+.owner-rental-status-badge.unknown {
+    background: #EAE2D5;
+    color: #718078;
+}

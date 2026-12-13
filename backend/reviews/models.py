@@ -1,5 +1,6 @@
 
 from django.db import models
+from django.db.models import Q
 from accounts.models import User
 from buildings.models import Building, OfficeSpace
 
@@ -18,6 +19,18 @@ class Review(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['reviewer', 'building'],
+                condition=Q(office_space__isnull=True),
+                name='review_tenant_building_uniq'
+            ),
+            models.UniqueConstraint(
+                fields=['reviewer', 'office_space'],
+                condition=Q(building__isnull=True),
+                name='review_tenant_office_uniq'
+            )
+        ]
 
     def __str__(self):
         return f"{self.reviewer.username} - {self.rating} stars"

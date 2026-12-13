@@ -1,9 +1,10 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, AllowAny
 from django.shortcuts import get_object_or_404
 from django.db.models.deletion import ProtectedError
+from decimal import Decimal, InvalidOperation
 
 from .models import Building, OfficeSpace, BuildingImage, OfficeImage, Amenity
 from .serializers import (
@@ -20,7 +21,8 @@ from .serializers import (
     OfficeBrowseDetailSerializer
 )
 
-from .permissions import IsOwnerRoleForWrite
+from .permissions import IsOwnerRoleForWrite, IsTenantRole
+from rentals.models import Rental
 
 
 class BuildingListCreateView(APIView):
@@ -385,7 +387,7 @@ class OfficeAmenityView(APIView):
 
 class BuildingBrowseView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def get(self, request):
         buildings = Building.objects.all().order_by('-created_at')
@@ -405,7 +407,7 @@ class BuildingBrowseView(APIView):
 
 class BuildingBrowseDetailView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def get(self, request, pk):
         building = get_object_or_404(Building, id=pk)
@@ -413,90 +415,226 @@ class BuildingBrowseDetailView(APIView):
         return Response(serializer.data)
 
 
+
+
 class OfficeBrowseView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def get(self, request):
 
-        offices = OfficeSpace.objects.filter(status='available')
+        offices = OfficeSpace.objects.filter(
+            status='available'
+        ).select_related(
+            'building'
+        ).prefetch_related(
+            'amenities',
+            'images',
+            'building__amenities',
+            'building__images'
+        )
 
         city = request.query_params.get('city')
         district = request.query_params.get('district')
+
         min_rent = request.query_params.get('min_rent')
         max_rent = request.query_params.get('max_rent')
+
         min_area = request.query_params.get('min_area')
         max_area = request.query_params.get('max_area')
 
-        # Validate numeric filters
+        # Validate rent filters
         try:
-            if min_rent is not None and float(min_rent) < 0:
-                return Response(
-                    {'error': 'Minimum rent cannot be negative.'},
-                    status=400
-                )
+            if min_rent is not None:
+                min_rent = Decimal(min_rent)
 
-            if max_rent is not None and float(max_rent) < 0:
-                return Response(
-                    {'error': 'Maximum rent cannot be negative.'},
-                    status=400
-                )
+                if not min_rent.is_finite() or min_rent < 0:
+                    raise ValueError
 
-            if min_area is not None and float(min_area) < 0:
-                return Response(
-                    {'error': 'Minimum area cannot be negative.'},
-                    status=400
-                )
+            if max_rent is not None:
+                max_rent = Decimal(max_rent)
 
-            if max_area is not None and float(max_area) < 0:
-                return Response(
-                    {'error': 'Maximum area cannot be negative.'},
-                    status=400
-                )
+                if not max_rent.is_finite() or max_rent < 0:
+                    raise ValueError
 
-            if min_rent is not None and max_rent is not None and float(min_rent) > float(max_rent):
-                return Response(
-                    {'error': 'Minimum rent cannot be greater than maximum rent.'},
-                    status=400
-                )
+        except (InvalidOperation, ValueError):
+            return Response(
+                {'error': 'Rent filters must contain valid non-negative numbers.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
-            if min_area is not None and max_area is not None and float(min_area) > float(max_area):
-                return Response(
-                    {'error': 'Minimum area cannot be greater than maximum area.'},status=400)
+        # Validate area filters
+        try:
+            if min_area is not None:
+                min_area = int(min_area)
+
+                if min_area < 0:
+                    raise ValueError
+
+            if max_area is not None:
+                max_area = int(max_area)
+
+                if max_area < 0:
+                    raise ValueError
 
         except ValueError:
-            return Response({'error': 'Rent and area must contain valid numbers.'},status=400)
+            return Response(
+                {'error': 'Area filters must contain valid non-negative integers.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Check minimum and maximum values
+        if (
+            min_rent is not None
+            and max_rent is not None
+            and min_rent > max_rent
+        ):
+            return Response(
+                {'error': 'Minimum rent cannot be greater than maximum rent.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if (
+            min_area is not None
+            and max_area is not None
+            and min_area > max_area
+        ):
+            return Response(
+                {'error': 'Minimum area cannot be greater than maximum area.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
         # Apply filters
         if city:
-            offices = offices.filter(building__city__icontains=city)
+            offices = offices.filter(
+                building__city__icontains=city
+            )
 
         if district:
-            offices = offices.filter(building__district__icontains=district)
+            offices = offices.filter(
+                building__district__icontains=district
+            )
 
         if min_rent is not None:
-            offices = offices.filter(monthly_rent__gte=min_rent)
+            offices = offices.filter(
+                monthly_rent__gte=min_rent
+            )
 
         if max_rent is not None:
-            offices = offices.filter(monthly_rent__lte=max_rent)
+            offices = offices.filter(
+                monthly_rent__lte=max_rent
+            )
 
         if min_area is not None:
-            offices = offices.filter(area_sqft__gte=min_area)
+            offices = offices.filter(
+                area_sqft__gte=min_area
+            )
 
         if max_area is not None:
-            offices = offices.filter(area_sqft__lte=max_area)
+            offices = offices.filter(
+                area_sqft__lte=max_area
+            )
 
         offices = offices.order_by('-created_at')
 
-        serializer = OfficeBrowseSerializer(offices, many=True)
+        serializer = OfficeBrowseSerializer(
+            offices,
+            many=True,
+            context={'request': request}
+        )
+
         return Response(serializer.data)
+
+
+
+class OfficeStatusUpdateView(APIView):
+
+    permission_classes = [IsAuthenticated, IsOwnerRoleForWrite]
+
+    def patch(self, request, building_id, office_id):
+
+        office = get_object_or_404(
+            OfficeSpace,
+            id=office_id,
+            building_id=building_id,
+            building__owner=request.user
+        )
+
+        new_status = request.data.get('status')
+
+        if new_status not in ['available', 'maintenance']:
+            return Response(
+                {
+                    'error': 'Status must be either available or maintenance.'
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Do not change the status of an actively rented office.
+        if office.status == 'rented':
+            return Response(
+                {
+                    'error': 'Cannot change the status of a rented office.'
+                },
+                status=status.HTTP_409_CONFLICT
+            )
+
+        # Do not make an office available if it has an approved rental.
+        if new_status == 'available':
+            active_rental = Rental.objects.filter(
+                office_space=office,
+                status='approved'
+            ).exists()
+
+            if active_rental:
+                return Response(
+                    {
+                        'error': 'This office has an active rental and cannot be made available.'
+                    },
+                    status=status.HTTP_409_CONFLICT
+                )
+
+        office.status = new_status
+        office.save(update_fields=['status', 'updated_at'])
+
+        return Response(
+            {
+                'message': 'Office status updated successfully.',
+                'office_id': office.id,
+                'status': office.status
+            },
+            status=status.HTTP_200_OK
+        )
 
 
 class OfficeBrowseDetailView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def get(self, request, pk):
         office = get_object_or_404(OfficeSpace,id=pk,status='available')
         serializer = OfficeBrowseDetailSerializer(office)
         return Response(serializer.data)
+
+
+class TenantRentedOfficeDetailView(APIView):
+
+    permission_classes = [IsAuthenticated, IsTenantRole]
+
+    def get(self, request, pk):
+
+        rental = get_object_or_404(
+            Rental.objects.select_related(
+                'office_space',
+                'office_space__building'
+            ),
+            tenant=request.user,
+            office_space_id=pk,
+            status='approved'
+        )
+
+        office = rental.office_space
+
+        serializer = OfficeBrowseDetailSerializer(office)
+
+        return Response(serializer.data, status=status.HTTP_200_OK)

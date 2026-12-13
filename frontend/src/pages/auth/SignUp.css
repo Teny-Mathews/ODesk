@@ -1,0 +1,288 @@
+
+.signup-page {
+    min-height: 100vh;
+    padding: 50px 20px;
+    background: #FAF8F2;
+}
+
+.signup-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid #E8E9E3;
+    box-shadow: 0 8px 30px rgba(24, 54, 41, 0.06);
+}
+
+.signup-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.signup-header h1 {
+    font-size: 30px;
+    color: #183629;
+    margin-bottom: 10px;
+}
+
+.signup-header p {
+    color: #718078;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Role Selection */
+
+.signup-role-section {
+    margin-bottom: 30px;
+}
+
+.signup-role-section > label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #263B31;
+    margin-bottom: 12px;
+}
+
+.signup-role-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.signup-role-card {
+    background: #FFFFFF;
+    border: 2px solid #E8E9E3;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Green Hover Effect */
+
+.signup-role-card:hover {
+    border-color: #6F927B;
+    background: #EAF2EC;
+}
+
+/* Green Selected Effect */
+
+.signup-role-card.selected {
+    border-color: #183629;
+    background: #DCEADF;
+}
+
+.signup-role-icon {
+    font-size: 28px;
+}
+
+.signup-role-card strong {
+    font-size: 16px;
+    color: #183629;
+}
+
+.signup-role-card small {
+    font-size: 13px;
+    color: #718078;
+    text-align: center;
+}
+
+/* Form Fields */
+
+.signup-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.signup-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.signup-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #263B31;
+}
+
+.signup-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #D9DED8;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #263B31;
+    background: #FFFFFF;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.signup-field input:focus {
+    border-color: #183629;
+    box-shadow: 0 0 0 3px rgba(24, 54, 41, 0.10);
+}
+
+.signup-field input::placeholder {
+    color: #9AA69E;
+}
+
+/* Submit Button */
+
+.signup-submit-button {
+    width: 100%;
+    margin-top: 30px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #183629;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.signup-submit-button:hover {
+    background: #10291F;
+}
+
+/* Sign In Link */
+
+.signup-login-text {
+    text-align: center;
+    margin-top: 22px;
+    color: #718078;
+    font-size: 14px;
+}
+
+.signup-login-text a {
+    color: #183629;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup-login-text a:hover {
+    color: #10291F;
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .signup-page {
+        padding: 25px 15px;
+    }
+
+    .signup-container {
+        padding: 25px 20px;
+    }
+
+    .signup-header h1 {
+        font-size: 25px;
+    }
+
+    .signup-fields-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .signup-role-options {
+        gap: 10px;
+    }
+
+    .signup-role-card {
+        padding: 15px 10px;
+    }
+}
+
+/* Error Message */
+
+.signup-error-message {
+    color: #B42318;
+    background-color: #FEF2F0;
+    border: 1px solid #F4C7C2;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.signup-field:has(input[type="email"]) {
+    grid-column: 1 / -1;
+}
+
+/* Registration Success Popup */
+
+.signup-success-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 41, 31, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.signup-success-popup {
+    background: #FFFFFF;
+    padding: 40px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(16, 41, 31, 0.2);
+    animation: signup-popup-appear 0.3s ease;
+}
+
+.signup-success-icon {
+    width: 65px;
+    height: 65px;
+    background: #DCEADF;
+    color: #183629;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+.signup-success-popup h2 {
+    color: #183629;
+    margin-bottom: 10px;
+}
+
+.signup-success-popup p {
+    color: #47584E;
+    margin-bottom: 15px;
+}
+
+.signup-success-popup span {
+    color: #718078;
+    font-size: 13px;
+}
+
+@keyframes signup-popup-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

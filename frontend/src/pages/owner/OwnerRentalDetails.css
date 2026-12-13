@@ -1,0 +1,553 @@
+.owner-rental-details-page {
+    padding: 30px;
+    max-width: 1280px;
+    margin: 0 auto;
+    color: #263B31;
+}
+
+.owner-rental-details-header {
+    margin-bottom: 22px;
+}
+
+.owner-rental-details-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    color: #718078;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.owner-rental-details-back:hover {
+    color: #183629;
+}
+
+.owner-rental-details-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.owner-rental-details-eyebrow {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #183629;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.owner-rental-details-title-row h1 {
+    margin: 0 0 6px;
+    color: #183629;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.owner-rental-details-title-row p {
+    margin: 0;
+    color: #718078;
+    font-size: 14px;
+}
+
+.owner-rental-details-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.owner-rental-details-alert.error {
+    background: #F8EFEC;
+    border: 1px solid #E3C6BD;
+    color: #773F35;
+}
+
+.owner-rental-details-alert.success {
+    background: #E0ECE4;
+    border: 1px solid #A9C4B5;
+    color: #183629;
+}
+
+.owner-rental-details-alert button {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.owner-rental-details-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.owner-rental-details-summary > div {
+    padding: 17px;
+    background: #FFFFFF;
+    border: 1px solid #EAE2D5;
+    border-radius: 11px;
+}
+
+.owner-rental-details-summary span {
+    display: block;
+    margin-bottom: 6px;
+    color: #718078;
+    font-size: 12px;
+}
+
+.owner-rental-details-summary strong {
+    color: #183629;
+    font-size: 19px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.owner-rental-details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.owner-rental-details-main,
+.owner-rental-details-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.owner-rental-details-panel {
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #EAE2D5;
+    border-radius: 12px;
+}
+
+.owner-rental-details-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.owner-rental-details-panel-header h2 {
+    margin: 0;
+    color: #183629;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.owner-rental-details-panel-header a {
+    color: #183629;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.owner-rental-details-panel-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #F4EFE6;
+    color: #183629;
+}
+
+.owner-rental-details-panel-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.owner-rental-details-tenant {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #F0EAE0;
+}
+
+.owner-rental-details-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    background: #E0ECE4;
+    color: #183629;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.owner-rental-details-tenant div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.owner-rental-details-tenant strong {
+    color: #183629;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.owner-rental-details-tenant span {
+    color: #718078;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.owner-rental-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px 20px;
+    margin: 0;
+}
+
+.owner-rental-details-grid.compact {
+    grid-template-columns: 1fr;
+    gap: 13px;
+}
+
+.owner-rental-details-grid div {
+    min-width: 0;
+}
+
+.owner-rental-details-grid dt {
+    margin-bottom: 5px;
+    color: #718078;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.owner-rental-details-grid dd {
+    margin: 0;
+    color: #183629;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.owner-rental-details-note {
+    margin: 0 0 16px;
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.owner-rental-details-payments {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.owner-rental-details-payment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px;
+    background: #FAF8F2;
+    border: 1px solid #EAE2D5;
+    border-radius: 9px;
+}
+
+.owner-rental-details-payment > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.owner-rental-details-payment strong {
+    color: #183629;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.owner-rental-details-payment span {
+    color: #718078;
+    font-size: 12px;
+}
+
+.owner-rental-details-payment-meta {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.owner-rental-details-payment-status {
+    display: inline-flex;
+    justify-content: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    background: #EAE2D5;
+    color: #526259;
+}
+
+.owner-rental-details-payment-status.paid {
+    background: #E0ECE4;
+    color: #183629;
+}
+
+.owner-rental-details-payment-status.pending {
+    background: #F3EAD7;
+    color: #76591E;
+}
+
+.owner-rental-details-payment-status.overdue {
+    background: #F1E1DD;
+    color: #773F35;
+}
+
+.owner-rental-details-payment-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #EAE2D5;
+    border-radius: 7px;
+    color: #183629;
+    background: #FFFFFF;
+    transition: border-color 0.18s ease;
+}
+
+.owner-rental-details-payment-link:hover {
+    border-color: #183629;
+}
+
+.owner-rental-details-payment-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+.owner-rental-details-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.owner-rental-details-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.owner-rental-details-action.primary {
+    background: #183629;
+    border: 1px solid #183629;
+    color: #FAF8F2;
+}
+
+.owner-rental-details-action.primary:hover:not(:disabled) {
+    background: #10291F;
+}
+
+.owner-rental-details-action.secondary {
+    background: #FAF8F2;
+    border: 1px solid #EAE2D5;
+    color: #183629;
+}
+
+.owner-rental-details-action.secondary:hover {
+    border-color: #183629;
+}
+
+.owner-rental-details-action.danger {
+    background: #F8EFEC;
+    border: 1px solid #E3C6BD;
+    color: #773F35;
+}
+
+.owner-rental-details-action.danger:hover:not(:disabled) {
+    border-color: #773F35;
+}
+
+.owner-rental-details-action:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.owner-rental-details-panel > .owner-rental-details-action {
+    margin-top: 14px;
+}
+
+.owner-rental-details-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 24px;
+    text-align: center;
+    background: #FAF8F2;
+    border: 1px dashed #D9D5CB;
+    border-radius: 12px;
+}
+
+.owner-rental-details-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+    background: #EAE2D5;
+    border-radius: 12px;
+    color: #183629;
+}
+
+.owner-rental-details-state-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.owner-rental-details-state h2 {
+    margin: 0 0 8px;
+    color: #183629;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.owner-rental-details-state p {
+    margin: 0 0 18px;
+    max-width: 380px;
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.owner-rental-details-back-button {
+    display: inline-flex;
+    padding: 10px 16px;
+    background: #183629;
+    border: 1px solid #183629;
+    border-radius: 8px;
+    color: #FAF8F2;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.owner-rental-details-back-button:hover {
+    background: #10291F;
+}
+
+.owner-rental-details-spinner {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 14px;
+    border: 3px solid #EAE2D5;
+    border-top-color: #183629;
+    border-radius: 50%;
+    animation: ownerRentalDetailsSpin 0.8s linear infinite;
+}
+
+@keyframes ownerRentalDetailsSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 1080px) {
+    .owner-rental-details-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .owner-rental-details-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .owner-rental-details-page {
+        padding: 18px;
+    }
+
+    .owner-rental-details-title-row {
+        flex-direction: column;
+    }
+
+    .owner-rental-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .owner-rental-details-grid.compact {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-rental-details-payment {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .owner-rental-details-payment-link {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .owner-rental-details-payment-meta {
+        grid-column: 1 / -1;
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    .owner-rental-details-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-rental-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-rental-details-panel {
+        padding: 17px;
+    }
+
+    .owner-rental-details-title-row h1 {
+        font-size: 23px;
+    }
+}

@@ -43,4 +43,8 @@ urlpatterns = [
     path('offices/browse/',views.OfficeBrowseView.as_view(), name='office_browse'),
 
     path('offices/browse/<int:pk>/',views.OfficeBrowseDetailView.as_view(), name='office_browse_detail'),
+
+    path('offices/rented/<int:pk>/',views.TenantRentedOfficeDetailView.as_view(),name='tenant-rented-office-detail'),
+
+    path('<int:building_id>/offices/<int:office_id>/status/',views.OfficeStatusUpdateView.as_view(),name='office_status_update'),
 ]

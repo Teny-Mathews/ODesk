@@ -1,0 +1,1113 @@
+
+:root {
+    --owner-green: #183629;
+    --owner-dark: #10291F;
+    --owner-cream: rgba(24, 54, 41, 0.04);
+    --owner-white: #FFFFFF;
+    --owner-soft-green: rgba(24, 54, 41, 0.08);
+    --owner-text: #10291F;
+    --owner-muted: #183629;
+    --owner-border: rgba(24, 54, 41, 0.24);
+}
+
+.owner-building-details-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 18px 2.2% 45px;
+    background: transparent;
+    color: var(--owner-text);
+    font-family: inherit;
+}
+
+/* TOP BAR */
+
+.owner-building-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.owner-building-top-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.owner-building-back-btn,
+.owner-building-edit-btn,
+.owner-building-delete-btn {
+    min-height: 38px;
+    padding: 9px 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.owner-building-back-btn {
+    background: transparent;
+    border: 1px solid #183629;
+    color: var(--owner-green);
+}
+
+.owner-building-back-btn:hover {
+    background: var(--owner-soft-green);
+}
+
+.owner-building-edit-btn {
+    background: var(--owner-dark);
+    border: 1px solid var(--owner-green);
+    color: #FFFFFF;
+}
+
+.owner-building-edit-btn:hover {
+    background: var(--owner-dark);
+}
+
+.owner-building-delete-btn {
+    background: #FFFFFF;
+    border: 1.5px solid #183629;
+    color: #183629;
+
+    border-radius: 8px;}
+
+.owner-building-delete-btn:hover {
+    background: #183629;
+
+    color: #FFFFFF;}
+
+.owner-building-delete-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* HERO */
+
+.owner-building-hero {
+    height: 205px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #183629, #183629);
+    box-shadow: 0 5px 14px rgba(16, 41, 31, 0.12);
+}
+
+.owner-building-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+}
+
+.owner-building-hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 30px 36px;
+    background: linear-gradient(
+        90deg,
+        rgba(16, 41, 31, 0.96) 0%,
+        rgba(16, 41, 31, 0.82) 30%,
+        rgba(16, 41, 31, 0.35) 65%,
+        rgba(16, 41, 31, 0.05) 100%
+    );
+}
+
+.owner-building-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.owner-building-active-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    border-radius: 30px;
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.owner-building-active-label span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #183629;
+}
+
+.owner-building-hero-content h1 {
+    margin: 0 0 9px;
+    color: #FFFFFF;
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+}
+
+.owner-building-hero-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.owner-building-hero-description {
+    margin: 7px 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+}
+
+.owner-building-no-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 12%;
+    color: rgba(255, 255, 255, 0.15);
+    font-size: 100px;
+}
+
+/* STATISTICS */
+
+.owner-building-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 17px;
+}
+
+.owner-building-stat-card {
+    min-width: 0;
+    min-height: 74px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 17px;
+    border: 1px solid var(--owner-border);
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 2px 7px rgba(16, 41, 31, 0.035);
+}
+
+.owner-building-stat-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: rgba(24, 54, 41, 0.08);
+    color: var(--owner-green);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.owner-building-stat-icon.available {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.owner-building-stat-icon.rented {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.owner-building-stat-icon.rental {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.owner-building-stat-card p {
+    margin: 0 0 5px;
+    color: #183629;
+    font-size: 12px;
+    font-weight: 550;
+}
+
+.owner-building-stat-card h2 {
+    margin: 0;
+    color: var(--owner-dark);
+    font-size: 21px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* MAIN GRID */
+
+.owner-building-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.32fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.owner-building-left-column,
+.owner-building-right-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* PANELS */
+
+.owner-building-panel {
+    min-width: 0;
+    padding: 17px 19px;
+    border: 1px solid var(--owner-border);
+    border-radius: 13px;
+    background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(16, 41, 31, 0.035);
+}
+
+.owner-building-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 13px;
+}
+
+.panel-heading-icon {
+    flex-shrink: 0;
+    color: var(--owner-green);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.owner-building-panel-heading h2 {
+    margin: 0;
+    color: var(--owner-green);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+.owner-building-heading-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.owner-building-heading-left > div {
+    min-width: 0;
+}
+
+.owner-building-heading-left p {
+    margin: 4px 0 0;
+    color: var(--owner-muted);
+    font-size: 11px;
+}
+
+/* ABOUT INFORMATION */
+
+.owner-building-info-table {
+    border-top: 1px solid rgba(24, 54, 41, 0.14);
+}
+
+.owner-building-info-row {
+    display: grid;
+    grid-template-columns: minmax(105px, 0.8fr) minmax(0, 1.2fr);
+    gap: 13px;
+    padding: 9px 3px;
+    border-bottom: 1px solid rgba(24, 54, 41, 0.14);
+    align-items: start;
+}
+
+.owner-building-info-row:last-child {
+    border-bottom: none;
+}
+
+.owner-building-info-row > span {
+    color: #183629;
+    font-size: 12px;
+    font-weight: 550;
+}
+
+.owner-building-info-row strong {
+    color: #183629;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.owner-building-info-row.description-row strong {
+    font-weight: 500;
+}
+
+/* GALLERY */
+
+.owner-building-gallery-panel {
+    padding-bottom: 16px;
+}
+
+.gallery-heading {
+    justify-content: space-between;
+}
+
+.owner-building-photo-count,
+.owner-building-office-count {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(24, 54, 41, 0.08);
+    color: var(--owner-green);
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.owner-building-gallery {
+    height: 190px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(95px, 0.55fr);
+    gap: 9px;
+}
+
+.owner-building-gallery-main,
+.owner-building-gallery-small {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background: rgba(24, 54, 41, 0.08);
+}
+
+.owner-building-gallery-main img,
+.owner-building-gallery-small img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.owner-building-gallery-main:hover img,
+.owner-building-gallery-small:hover img {
+    transform: scale(1.04);
+}
+
+.owner-building-gallery-side {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.owner-building-gallery-empty {
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px dashed rgba(24, 54, 41, 0.24);
+    border-radius: 9px;
+    background: rgba(24, 54, 41, 0.04);
+    color: var(--owner-muted);
+}
+
+.owner-building-gallery-empty span {
+    font-size: 28px;
+    color: var(--owner-green);
+}
+
+.owner-building-gallery-empty p {
+    margin: 8px 0 0;
+    font-size: 12px;
+}
+
+/* AMENITIES */
+
+.owner-building-amenities-panel {
+    padding-bottom: 18px;
+}
+
+.owner-building-amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.owner-building-amenity {
+    min-width: 0;
+    min-height: 90px;
+    padding: 11px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 11px;
+    background: rgba(24, 54, 41, 0.08);
+    text-align: center;
+}
+
+.owner-building-amenity > span {
+    color: var(--owner-green);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.owner-building-amenity p {
+    margin: 0;
+    color: #183629;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.owner-building-no-amenities {
+    padding: 22px 10px;
+    border-radius: 8px;
+    background: rgba(24, 54, 41, 0.04);
+    color: var(--owner-muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* OFFICE SPACES */
+
+.owner-building-offices-panel {
+    padding: 18px;
+}
+
+.owner-building-offices-heading {
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.owner-building-offices-heading h2 {
+    font-size: 18px;
+}
+
+.owner-building-office-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* HORIZONTAL OFFICE CARD */
+
+.owner-building-office-card {
+    display: grid;
+    grid-template-columns: 175px minmax(0, 1fr);
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 11px;
+    background: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(16, 41, 31, 0.035);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.owner-building-office-card:hover {
+    transform: translateY(-2px);
+    border-color: #10291F;
+}
+
+.owner-building-office-image {
+    position: relative;
+    min-height: 190px;
+    overflow: hidden;
+    background: rgba(24, 54, 41, 0.08);
+}
+
+.owner-building-office-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.owner-building-office-image-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(24, 54, 41, 0.08), rgba(24, 54, 41, 0.08));
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 42px;
+}
+
+.owner-building-office-status {
+    position: absolute;
+    z-index: 2;
+    top: 9px;
+    left: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 30px;
+    background: #FFFFFF;
+    color: #183629;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: capitalize;
+    box-shadow: 0 2px 5px rgba(16, 41, 31, 0.08);
+}
+
+.owner-building-office-status > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #183629;
+}
+
+.owner-building-office-status.available {
+    color: #183629;
+}
+
+.owner-building-office-status.available > span {
+    background: #183629;
+}
+
+.owner-building-office-status.rented {
+    color: #183629;
+}
+
+.owner-building-office-status.rented > span {
+    background: #183629;
+}
+
+.owner-building-office-status.maintenance {
+    color: #183629;
+}
+
+.owner-building-office-status.maintenance > span {
+    background: #183629;
+}
+
+/* OFFICE DETAILS */
+
+.owner-building-office-details {
+    min-width: 0;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.owner-building-office-label {
+    display: block;
+    margin-bottom: 4px;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.owner-building-office-title-row h3 {
+    margin: 0;
+    color: var(--owner-green);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.owner-building-office-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-top: 13px;
+    padding: 11px 0;
+    border-top: 1px solid rgba(24, 54, 41, 0.14);
+    border-bottom: 1px solid rgba(24, 54, 41, 0.14);
+}
+
+.owner-building-office-facts div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.owner-building-office-facts span {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 10px;
+    font-weight: 550;
+}
+
+.owner-building-office-facts strong {
+    color: #183629;
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.owner-building-office-facts small {
+    margin-left: 2px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.owner-building-office-description {
+    margin: 9px 0 0;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.owner-building-office-view-btn {
+    width: 100%;
+    min-height: 34px;
+    margin-top: 11px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--owner-dark);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.owner-building-office-view-btn:hover {
+    background: var(--owner-dark);
+}
+
+.owner-building-office-view-btn span {
+    font-size: 15px;
+}
+
+/* EMPTY OFFICES */
+
+.owner-building-no-offices {
+    padding: 35px 15px;
+    border: 1px dashed rgba(24, 54, 41, 0.24);
+    border-radius: 10px;
+    background: rgba(24, 54, 41, 0.04);
+    text-align: center;
+}
+
+.owner-building-no-offices > span {
+    color: var(--owner-green);
+    font-size: 30px;
+}
+
+.owner-building-no-offices h3 {
+    margin: 9px 0 5px;
+    color: var(--owner-green);
+    font-size: 16px;
+}
+
+.owner-building-no-offices p {
+    margin: 0;
+    color: var(--owner-muted);
+    font-size: 12px;
+}
+
+/* BOTTOM AREA */
+
+.owner-building-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.owner-building-location-panel,
+.owner-building-overview-banner {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--owner-border);
+    border-radius: 13px;
+    background: #FFFFFF;
+}
+
+.owner-building-location-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: center;
+}
+
+.owner-building-location-visual {
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 12px;
+    border-radius: 9px;
+    background:
+        linear-gradient(135deg, rgba(24, 54, 41, 0.9), rgba(24, 54, 41, 0.9));
+    text-align: center;
+}
+
+.owner-building-location-visual span {
+    font-size: 26px;
+}
+
+.owner-building-location-visual strong {
+    color: var(--owner-green);
+    font-size: 13px;
+}
+
+.owner-building-location-visual small {
+    color: var(--owner-muted);
+    font-size: 10px;
+}
+
+.owner-building-location-text h3 {
+    margin: 0 0 7px;
+    color: var(--owner-green);
+    font-size: 15px;
+}
+
+.owner-building-location-text p {
+    margin: 0 0 8px;
+    color: #183629;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.owner-building-location-text > span {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 10px;
+}
+
+.owner-building-overview-banner {
+    position: relative;
+    min-height: 155px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(110deg, rgba(24, 54, 41, 0.08), rgba(24, 54, 41, 0.08));
+}
+
+.owner-building-overview-banner > div:first-child {
+    position: relative;
+    z-index: 2;
+    max-width: 75%;
+}
+
+.owner-building-overview-banner .panel-heading-icon {
+    font-size: 26px;
+}
+
+.owner-building-overview-banner h2 {
+    display: inline-block;
+    margin: 0 0 8px 10px;
+    color: var(--owner-green);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.owner-building-overview-banner p {
+    margin: 0;
+    color: #183629;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.owner-building-overview-decoration {
+    position: absolute;
+    right: 20px;
+    bottom: -15px;
+    color: rgba(16, 41, 31, 0.13);
+    font-size: 95px;
+}
+
+/* ERROR AND LOADING */
+
+.owner-building-action-error {
+    margin-bottom: 14px;
+    padding: 12px 15px;
+    border: 1px solid #183629;
+    border-radius: 8px;
+    background: rgba(24, 54, 41, 0.04);
+    color: #183629;
+    font-size: 12px;
+}
+
+.owner-building-loading {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--owner-muted);
+    font-size: 13px;
+}
+
+.owner-building-spinner {
+    width: 35px;
+    height: 35px;
+    margin-bottom: 13px;
+    border: 3px solid rgba(24, 54, 41, 0.24);
+    border-top-color: var(--owner-green);
+    border-radius: 50%;
+    animation: owner-building-spin 0.8s linear infinite;
+}
+
+@keyframes owner-building-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.owner-building-error {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 30px;
+    border: 1px solid var(--owner-border);
+    border-radius: 12px;
+    background: #FFFFFF;
+    text-align: center;
+}
+
+.owner-building-error h2 {
+    color: var(--owner-green);
+}
+
+.owner-building-error p {
+    color: var(--owner-muted);
+    font-size: 13px;
+}
+
+.owner-building-error button {
+    margin: 8px 5px 0;
+    padding: 10px 14px;
+    border: 1px solid var(--owner-green);
+    border-radius: 7px;
+    background: var(--owner-dark);
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.owner-building-error button.secondary {
+    background: #FFFFFF;
+    color: var(--owner-green);
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .owner-building-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-building-amenities-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .owner-building-office-card {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+}
+
+/* SMALL TABLET */
+
+@media (max-width: 760px) {
+    .owner-building-details-page {
+        padding: 14px 16px 35px;
+    }
+
+    .owner-building-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .owner-building-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-building-amenities-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .owner-building-hero {
+        height: 220px;
+    }
+
+    .owner-building-office-card {
+        grid-template-columns: 170px minmax(0, 1fr);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 560px) {
+    .owner-building-topbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .owner-building-top-actions {
+        width: 100%;
+    }
+
+    .owner-building-top-actions button {
+        flex: 1;
+        padding: 9px 7px;
+        font-size: 10px;
+    }
+
+    .owner-building-hero {
+        height: 235px;
+    }
+
+    .owner-building-hero-overlay {
+        padding: 20px;
+    }
+
+    .owner-building-hero-content h1 {
+        font-size: 29px;
+    }
+
+    .owner-building-hero-location {
+        font-size: 11px;
+    }
+
+    .owner-building-hero-description {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .owner-building-stats {
+        gap: 9px;
+    }
+
+    .owner-building-stat-card {
+        min-height: 75px;
+        padding: 10px;
+        gap: 9px;
+    }
+
+    .owner-building-stat-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 19px;
+    }
+
+    .owner-building-stat-card p {
+        font-size: 10px;
+    }
+
+    .owner-building-stat-card h2 {
+        font-size: 17px;
+    }
+
+    .owner-building-panel {
+        padding: 14px;
+    }
+
+    .owner-building-panel-heading h2 {
+        font-size: 16px;
+    }
+
+    .owner-building-info-row {
+        grid-template-columns: 105px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .owner-building-info-row > span,
+    .owner-building-info-row strong {
+        font-size: 11px;
+    }
+
+    .owner-building-gallery {
+        height: 175px;
+        grid-template-columns: minmax(0, 1.7fr) minmax(75px, 0.7fr);
+    }
+
+    .owner-building-amenities-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .owner-building-amenity {
+        min-height: 78px;
+    }
+
+    .owner-building-amenity > span {
+        font-size: 21px;
+    }
+
+    .owner-building-amenity p {
+        font-size: 10px;
+    }
+
+    .owner-building-offices-heading {
+        align-items: flex-start;
+    }
+
+    .owner-building-office-card {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-building-office-image {
+        min-height: 180px;
+    }
+
+    .owner-building-office-details {
+        padding: 14px;
+    }
+
+    .owner-building-office-facts {
+        gap: 14px;
+    }
+
+    .owner-building-location-content {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-building-overview-banner > div:first-child {
+        max-width: 85%;
+    }
+}
+
+@media (max-width: 360px) {
+    .owner-building-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-building-info-row {
+        grid-template-columns: 90px minmax(0, 1fr);
+    }
+
+    .owner-building-gallery {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .owner-building-gallery-main {
+        height: 180px;
+    }
+
+    .owner-building-gallery-side {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: 70px;
+    }
+}

@@ -1,0 +1,444 @@
+.owner-dashboard {
+    width: 100%;
+    color: var(--odesk-text);
+    padding-bottom: 24px;
+}
+
+/* MAIN GRID */
+
+.owner-dashboard-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.owner-dashboard-primary,
+.owner-dashboard-secondary {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* OCCUPANCY */
+
+.occupancy-content {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+.occupancy-percentage h3 {
+    color: var(--odesk-green);
+    font-size: 34px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    margin: 0 0 4px;
+}
+
+.occupancy-percentage span {
+    color: var(--odesk-text-muted);
+    font-size: 12px;
+}
+
+.occupancy-progress {
+    min-width: 0;
+}
+
+.occupancy-progress-track {
+    width: 100%;
+    height: 11px;
+    background: var(--odesk-surface-tint);
+    border-radius: var(--odesk-radius-pill);
+    overflow: hidden;
+}
+
+.occupancy-progress-fill {
+    height: 100%;
+    background: var(--odesk-green);
+    border-radius: var(--odesk-radius-pill);
+    transition: width 0.45s ease;
+}
+
+.occupancy-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.occupancy-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--odesk-text-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.occupancy-legend i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-rented {
+    background: var(--odesk-green);
+}
+
+.legend-available {
+    background: rgba(24, 54, 41, 0.42);
+}
+
+.legend-maintenance {
+    background: rgba(24, 54, 41, 0.2);
+}
+
+.occupancy-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--odesk-border);
+    margin-top: 22px;
+    padding-top: 14px;
+    color: var(--odesk-text-muted);
+    font-size: 12px;
+}
+
+.occupancy-footer strong {
+    color: var(--odesk-green);
+    font-size: 13px;
+}
+
+/* RECENT OFFICES */
+
+.recent-panel-heading {
+    align-items: center;
+}
+
+.owner-recent-office-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.owner-recent-office {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 8px;
+    border: none;
+    border-bottom: 1px solid var(--odesk-border);
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: var(--odesk-radius-sm);
+    transition: background-color 0.2s ease;
+}
+
+.owner-recent-office:last-child {
+    border-bottom: none;
+}
+
+.owner-recent-office:hover {
+    background: var(--odesk-surface-subtle);
+}
+
+.recent-office-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--odesk-surface-tint);
+    color: var(--odesk-green);
+    border-radius: 10px;
+}
+
+.recent-office-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.recent-office-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.recent-office-details h3 {
+    color: var(--odesk-green);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.recent-office-details p {
+    color: var(--odesk-text-muted);
+    font-size: 12px;
+    margin: 4px 0 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-office-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.recent-office-meta > strong {
+    color: var(--odesk-green);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.recent-office-meta small {
+    color: var(--odesk-text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    margin-left: 2px;
+}
+
+.owner-office-status {
+    padding: 4px 10px;
+    border-radius: var(--odesk-radius-pill);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.owner-office-status.available {
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+}
+
+.owner-office-status.rented {
+    background: var(--odesk-surface-tint);
+    color: var(--odesk-green);
+    border: 1px solid var(--odesk-border-strong);
+}
+
+.owner-office-status.maintenance {
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    border: 1px dashed var(--odesk-border-strong);
+}
+
+.recent-office-arrow {
+    color: var(--odesk-text-subtle);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.recent-office-arrow svg {
+    width: 17px;
+    height: 17px;
+}
+
+.owner-recent-office:hover .recent-office-arrow {
+    transform: translateX(3px);
+    color: var(--odesk-green);
+}
+
+/* QUICK ACTIONS */
+
+.owner-quick-actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.owner-quick-action {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 6px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--odesk-border);
+    border-radius: var(--odesk-radius-sm);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.owner-quick-action:last-child {
+    border-bottom: none;
+}
+
+.owner-quick-action:hover {
+    background: var(--odesk-surface-subtle);
+    padding-left: 10px;
+}
+
+.quick-action-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--odesk-surface-tint);
+    color: var(--odesk-green);
+}
+
+.quick-action-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.quick-action-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.quick-action-text strong {
+    color: var(--odesk-green);
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.quick-action-text small {
+    color: var(--odesk-text-muted);
+    font-size: 11.5px;
+}
+
+.quick-action-arrow {
+    color: var(--odesk-text-subtle);
+}
+
+.quick-action-arrow svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* PORTFOLIO SUMMARY PANEL (FOREST GREEN CARD) */
+
+.portfolio-panel {
+    background: var(--odesk-green);
+    border-color: var(--odesk-green);
+    color: var(--odesk-white);
+}
+
+.portfolio-panel .portfolio-eyebrow {
+    color: var(--odesk-on-dark-subtle);
+}
+
+.portfolio-panel h2 {
+    margin: 0;
+    color: var(--odesk-white);
+    font-size: 18px;
+    font-weight: 750;
+}
+
+.portfolio-panel > p {
+    margin: 8px 0 18px;
+    color: var(--odesk-on-dark-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.portfolio-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--odesk-on-dark-border);
+}
+
+.portfolio-stat-row span {
+    color: var(--odesk-on-dark-muted);
+    font-size: 12.5px;
+}
+
+.portfolio-stat-row strong {
+    color: var(--odesk-white);
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.portfolio-manage-btn {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 20px;
+    border-color: var(--odesk-white);
+}
+
+/* EMPTY STATE */
+
+.owner-dashboard-empty {
+    text-align: center;
+    padding: 36px 16px;
+}
+
+.owner-empty-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    background: var(--odesk-surface-tint);
+    border-radius: 14px;
+    color: var(--odesk-green);
+}
+
+.owner-empty-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.owner-dashboard-empty h3 {
+    color: var(--odesk-green);
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.owner-dashboard-empty p {
+    color: var(--odesk-text-muted);
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 0 0 16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1150px) {
+    .owner-dashboard-main-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.9fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .owner-dashboard-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-dashboard-secondary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+}
+
+@media (max-width: 640px) {
+    .owner-dashboard-secondary {
+        grid-template-columns: 1fr;
+    }
+
+    .occupancy-content {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}

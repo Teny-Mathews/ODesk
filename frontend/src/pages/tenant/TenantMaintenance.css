@@ -1,0 +1,321 @@
+
+.tenant-maintenance-page {
+    padding: 30px;
+    color: #183629;
+}
+
+/* Header */
+
+.tenant-maintenance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.tenant-maintenance-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.tenant-maintenance-header p {
+    color: #183629;
+    margin-bottom: 0;
+}
+
+/* Form Card */
+
+.tenant-maintenance-form-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(16, 41, 31, 0.04);
+}
+
+.tenant-maintenance-form-card h5 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.tenant-maintenance-form-card .form-label {
+    font-weight: 600;
+    color: #183629;
+}
+
+.tenant-maintenance-form-card .form-control,
+.tenant-maintenance-form-card .form-select {
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.tenant-maintenance-form-card .form-control:focus,
+.tenant-maintenance-form-card .form-select:focus {
+    border-color: #183629;
+    box-shadow: 0 0 0 0.2rem rgba(16, 41, 31, 0.12);
+}
+
+.tenant-maintenance-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Stats */
+
+.tenant-maintenance-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.tenant-maintenance-stat-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(16, 41, 31, 0.04);
+}
+
+.tenant-maintenance-stat-card span {
+    color: #183629;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tenant-maintenance-stat-card h3 {
+    font-size: 27px;
+    font-weight: 700;
+    margin: 10px 0 0;
+    color: #183629;
+}
+
+/* Empty State */
+
+.tenant-maintenance-empty {
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 14px;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.tenant-maintenance-empty h5 {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.tenant-maintenance-empty p {
+    color: #183629;
+    margin-bottom: 0;
+}
+
+/* List */
+
+.tenant-maintenance-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Request Card */
+
+.tenant-maintenance-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(16, 41, 31, 0.04);
+    transition: 0.2s ease;
+}
+
+.tenant-maintenance-card:hover {
+    box-shadow: 0 6px 18px rgba(16, 41, 31, 0.08);
+    transform: translateY(-2px);
+}
+
+.tenant-maintenance-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.tenant-maintenance-card-header h5 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.tenant-maintenance-card-header small {
+    color: #183629;
+    font-size: 13px;
+}
+
+.tenant-maintenance-category {
+    display: inline-block;
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Status */
+
+.tenant-maintenance-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-maintenance-status.pending {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-maintenance-status.in-progress {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-maintenance-status.completed {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-maintenance-status.rejected {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-maintenance-status.cancelled {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+/* Description */
+
+.tenant-maintenance-description {
+    color: #183629;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* Details */
+
+.tenant-maintenance-card-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    border-top: 1px solid rgba(24, 54, 41, 0.14);
+    padding-top: 18px;
+}
+
+.tenant-maintenance-card-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.tenant-maintenance-card-details span {
+    color: #183629;
+    font-size: 13px;
+}
+
+.tenant-maintenance-card-details strong {
+    color: #183629;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Priority */
+
+.tenant-maintenance-priority {
+    text-transform: capitalize;
+}
+
+.tenant-maintenance-priority.low {
+    color: #183629 !important;
+}
+
+.tenant-maintenance-priority.medium {
+    color: #183629 !important;
+}
+
+.tenant-maintenance-priority.high {
+    color: #183629 !important;
+}
+
+.tenant-maintenance-priority.urgent {
+    color: #183629 !important;
+}
+
+/* Uploaded Image */
+
+.tenant-maintenance-image {
+    margin-top: 20px;
+}
+
+.tenant-maintenance-image img {
+    width: 100%;
+    max-width: 350px;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+    .tenant-maintenance-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .tenant-maintenance-page {
+        padding: 20px;
+    }
+
+    .tenant-maintenance-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .tenant-maintenance-card-header {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .tenant-maintenance-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .tenant-maintenance-form-card,
+    .tenant-maintenance-card {
+        padding: 18px;
+    }
+
+    .tenant-maintenance-card-details {
+        grid-template-columns: 1fr;
+    }
+}

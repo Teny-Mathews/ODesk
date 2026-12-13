@@ -1,0 +1,1000 @@
+
+/* =========================================
+   TENANT BROWSE PAGE
+========================================= */
+
+.tenant-browse-page {
+    --forest: #183629;
+    --forest-dark: #10291F;
+    --forest-light: #183629;
+    --cream: rgba(24, 54, 41, 0.04);
+    --cream-dark: rgba(24, 54, 41, 0.08);
+    --pale-green: rgba(24, 54, 41, 0.08);
+    --text: #10291F;
+    --muted: #183629;
+    --border: rgba(24, 54, 41, 0.24);
+
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 30px 40px;
+    background: transparent;
+    color: var(--text);
+    box-sizing: border-box;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.tenant-browse-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 270px;
+    padding: 42px 48px;
+    margin-bottom: 36px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(24, 54, 41, 0.18), transparent 30%),
+        linear-gradient(115deg, #10291F 0%, #183629 55%, #10291F 100%);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(16, 41, 31, 0.12);
+}
+
+.tenant-browse-hero::after {
+    content: '';
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    right: 9%;
+    top: -220px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, 0.025),
+        0 0 0 75px rgba(255, 255, 255, 0.02);
+}
+
+.tenant-browse-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 660px;
+}
+
+.tenant-browse-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 13px;
+    margin-bottom: 19px;
+    background: rgba(255, 255, 255, 0.10);
+    color: rgba(24, 54, 41, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.tenant-browse-tag i {
+    font-size: 13px;
+}
+
+.tenant-browse-hero h1 {
+    max-width: 620px;
+    margin: 0 0 15px;
+    color: #FFFFFF;
+    font-size: clamp(30px, 3.5vw, 43px);
+    line-height: 1.17;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+}
+
+.tenant-browse-hero h1 span {
+    display: block;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.tenant-browse-hero p {
+    max-width: 550px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.tenant-browse-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.tenant-browse-hero-note i {
+    color: rgba(24, 54, 41, 0.58);
+    font-size: 15px;
+}
+
+/* Hero illustration */
+
+.tenant-browse-hero-art {
+    position: absolute;
+    top: 50%;
+    right: 8%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 280px;
+    height: 250px;
+    transform: translateY(-50%);
+}
+
+.tenant-hero-building {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 155px;
+    height: 155px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 35px;
+    color: rgba(255, 255, 255, 0.85);
+    transform: rotate(-7deg);
+}
+
+.tenant-hero-building i {
+    font-size: 83px;
+}
+
+.tenant-hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 205px;
+    height: 205px;
+}
+
+.orbit-two {
+    width: 265px;
+    height: 265px;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.tenant-browse-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.tenant-browse-section-heading {
+    margin-bottom: 17px;
+}
+
+.tenant-browse-section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--forest);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.tenant-browse-section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   OVAL BUILDINGS / OFFICES SLIDER
+========================================= */
+
+.tenant-browse-switch-section {
+    margin-bottom: 32px;
+}
+
+.tenant-view-slider {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 440px;
+    height: 58px;
+    padding: 5px;
+    background: rgba(24, 54, 41, 0.08);
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 50px;
+    overflow: hidden;
+    isolation: isolate;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.tenant-view-slider-indicator {
+    position: absolute;
+    z-index: -1;
+    top: 5px;
+    left: 5px;
+    width: calc(50% - 5px);
+    height: calc(100% - 10px);
+    background: var(--forest);
+    border-radius: 50px;
+    box-shadow: 0 3px 9px rgba(16, 41, 31, 0.17);
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+}
+
+.tenant-view-slider-indicator.office-active {
+    transform: translateX(100%);
+}
+
+.tenant-view-option {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 0 12px;
+    background: transparent;
+    border: none;
+    border-radius: 50px;
+    color: rgba(24, 54, 41, 0.74);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.tenant-view-option i {
+    font-size: 16px;
+}
+
+.tenant-view-option.active {
+    color: #FFFFFF;
+}
+
+.tenant-view-option:not(.active):hover {
+    color: var(--forest);
+}
+
+.tenant-view-option:focus-visible {
+    outline: 2px solid #183629;
+    outline-offset: -3px;
+}
+
+/* =========================================
+   SEARCH PANEL
+========================================= */
+
+.tenant-browse-search-section {
+    padding: 23px 25px 25px;
+    margin-bottom: 39px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(16, 41, 31, 0.035);
+}
+
+.tenant-search-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.tenant-search-heading .tenant-browse-eyebrow {
+    margin-bottom: 5px;
+}
+
+.tenant-search-heading h3 {
+    margin: 0;
+    color: var(--forest);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.tenant-clear-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    background: rgba(24, 54, 41, 0.08);
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 7px;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 10px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.tenant-clear-filters:hover {
+    background: var(--pale-green);
+    color: var(--forest);
+}
+
+.tenant-browse-search-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 17px;
+}
+
+.tenant-browse-search-field,
+.tenant-browse-rent-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.tenant-browse-search-field label,
+.tenant-browse-rent-field label {
+    color: #183629;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.tenant-search-input-wrap,
+.tenant-rent-select-wrap {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 47px;
+    padding: 0 14px;
+    background: rgba(24, 54, 41, 0.04);
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.tenant-search-input-wrap:focus-within,
+.tenant-rent-select-wrap:focus-within {
+    background: #FFFFFF;
+    border-color: #183629;
+    box-shadow: 0 0 0 3px rgba(16, 41, 31, 0.07);
+}
+
+.tenant-search-input-wrap > i,
+.tenant-rent-select-wrap > i {
+    flex-shrink: 0;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 15px;
+}
+
+.tenant-search-input-wrap input,
+.tenant-rent-select-wrap select {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #183629;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.tenant-search-input-wrap input::placeholder {
+    color: rgba(24, 54, 41, 0.58);
+}
+
+.tenant-rent-select-wrap select {
+    cursor: pointer;
+}
+
+/* =========================================
+   RESULTS HEADER
+========================================= */
+
+.tenant-browse-list-section {
+    margin-bottom: 36px;
+}
+
+.tenant-browse-list-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.tenant-browse-list-header .tenant-browse-eyebrow {
+    margin-bottom: 6px;
+}
+
+.tenant-browse-list-header h2 {
+    margin: 0 0 7px;
+    color: var(--forest);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.tenant-browse-list-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tenant-browse-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    background: var(--pale-green);
+    color: #183629;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 8px;
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.tenant-browse-count strong {
+    color: var(--forest);
+    font-size: 16px;
+}
+
+/* =========================================
+   PROPERTY GRID
+========================================= */
+
+.tenant-browse-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 21px;
+}
+
+/* =========================================
+   PROPERTY CARD
+========================================= */
+
+.tenant-browse-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 13px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tenant-browse-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(24, 54, 41, 0.24);
+    box-shadow: 0 13px 28px rgba(16, 41, 31, 0.09);
+}
+
+/* Card Image */
+
+.tenant-browse-card-image {
+    position: relative;
+    height: 195px;
+    overflow: hidden;
+    background: rgba(24, 54, 41, 0.08);
+}
+
+.tenant-browse-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.tenant-browse-card:hover .tenant-browse-card-image img {
+    transform: scale(1.05);
+}
+
+.tenant-browse-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(24, 54, 41, 0.08), rgba(24, 54, 41, 0.08));
+    color: rgba(24, 54, 41, 0.74);
+}
+
+.tenant-browse-image-placeholder i {
+    font-size: 43px;
+}
+
+.tenant-browse-image-placeholder span {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tenant-browse-badge {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--forest);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    box-shadow: 0 2px 7px rgba(16, 41, 31, 0.06);
+}
+
+.tenant-browse-badge.available {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+/* Card Content */
+
+.tenant-browse-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 19px;
+}
+
+.tenant-card-category {
+    margin-bottom: 7px;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.35px;
+}
+
+.tenant-browse-card-content h3 {
+    margin: 0 0 11px;
+    color: var(--forest);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.tenant-browse-location {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 9px;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.tenant-browse-location i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 12px;
+}
+
+.tenant-browse-description {
+    min-height: 39px;
+    margin: 7px 0 14px;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Amenities */
+
+.tenant-browse-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.tenant-browse-amenities span {
+    padding: 6px 9px;
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* Office Information */
+
+.tenant-browse-office-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    margin: 3px 0 14px;
+    border-top: 1px solid rgba(24, 54, 41, 0.14);
+    border-bottom: 1px solid rgba(24, 54, 41, 0.14);
+}
+
+.tenant-office-area {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: rgba(24, 54, 41, 0.74);
+}
+
+.tenant-office-area > i {
+    font-size: 20px;
+}
+
+.tenant-office-area span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tenant-office-area strong {
+    color: #183629;
+    font-size: 13px;
+}
+
+.tenant-office-area small {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 9px;
+}
+
+.tenant-browse-office-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.tenant-browse-office-price small {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 9px;
+}
+
+.tenant-browse-office-price strong {
+    color: var(--forest);
+    font-size: 17px;
+    font-weight: 850;
+}
+
+/* Card Footer */
+
+.tenant-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px solid rgba(24, 54, 41, 0.14);
+}
+
+.tenant-card-bottom-note {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 9px;
+    font-weight: 650;
+}
+
+.tenant-browse-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 14px;
+    background: var(--forest);
+    color: #FFFFFF;
+    border: 1px solid var(--forest);
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.tenant-browse-button:hover {
+    background: var(--forest-light);
+    border-color: var(--forest-light);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.tenant-browse-button i {
+    font-size: 12px;
+}
+
+/* =========================================
+   LOADING / ERROR / EMPTY STATES
+========================================= */
+
+.tenant-browse-loading,
+.tenant-browse-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    text-align: center;
+}
+
+.tenant-browse-spinner {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 17px;
+    border: 3px solid rgba(24, 54, 41, 0.24);
+    border-top-color: var(--forest);
+    border-radius: 50%;
+    animation: tenant-spin 0.8s linear infinite;
+}
+
+@keyframes tenant-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.tenant-browse-loading h3,
+.tenant-browse-state h3 {
+    margin: 0 0 8px;
+    color: var(--forest);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.tenant-browse-loading p,
+.tenant-browse-state p {
+    max-width: 440px;
+    margin: 0;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.tenant-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 57px;
+    height: 57px;
+    margin-bottom: 16px;
+    background: var(--pale-green);
+    color: #183629;
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+.tenant-state-icon.error {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-browse-state button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 19px;
+    padding: 10px 17px;
+    background: var(--forest);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.tenant-browse-state button:hover {
+    background: var(--forest-light);
+}
+
+/* =========================================
+   FOOTER BANNER
+========================================= */
+
+.tenant-browse-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 21px 24px;
+    background: rgba(24, 54, 41, 0.08);
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.tenant-browse-footer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 47px;
+    height: 47px;
+    background: var(--forest);
+    color: #FFFFFF;
+    border-radius: 11px;
+    font-size: 21px;
+}
+
+.tenant-browse-footer h3 {
+    margin: 0 0 5px;
+    color: var(--forest);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.tenant-browse-footer p {
+    margin: 0;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.tenant-footer-arrow {
+    margin-left: auto;
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 25px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+    .tenant-browse-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tenant-browse-hero-art {
+        right: 2%;
+        opacity: 0.65;
+    }
+
+    .tenant-browse-hero-content {
+        max-width: 600px;
+    }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 768px) {
+    .tenant-browse-page {
+        padding: 17px;
+    }
+
+    .tenant-browse-hero {
+        min-height: 250px;
+        padding: 32px 27px;
+    }
+
+    .tenant-browse-hero-art {
+        right: -70px;
+        opacity: 0.25;
+    }
+
+    .tenant-browse-hero h1 {
+        font-size: 31px;
+    }
+
+    .tenant-browse-search-container {
+        grid-template-columns: 1fr;
+    }
+
+    .tenant-browse-list-header h2 {
+        font-size: 22px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+    .tenant-browse-page {
+        padding: 12px;
+    }
+
+    .tenant-browse-hero {
+        min-height: auto;
+        padding: 28px 20px;
+        margin-bottom: 28px;
+        border-radius: 13px;
+    }
+
+    .tenant-browse-hero h1 {
+        font-size: 27px;
+    }
+
+    .tenant-browse-hero p {
+        font-size: 11px;
+    }
+
+    .tenant-browse-hero-art {
+        display: none;
+    }
+
+    .tenant-view-slider {
+        max-width: 100%;
+        height: 54px;
+    }
+
+    .tenant-view-option {
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .tenant-view-option i {
+        font-size: 15px;
+    }
+
+    .tenant-browse-search-section {
+        padding: 17px;
+        margin-bottom: 30px;
+    }
+
+    .tenant-search-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tenant-browse-list-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tenant-browse-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tenant-browse-card-image {
+        height: 205px;
+    }
+
+    .tenant-browse-card-content {
+        padding: 16px;
+    }
+
+    .tenant-browse-footer {
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .tenant-browse-footer h3 {
+        font-size: 13px;
+    }
+
+    .tenant-browse-footer p {
+        font-size: 10px;
+    }
+
+    .tenant-footer-arrow {
+        display: none;
+    }
+}

@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import Q
 from rentals.models import Rental
 
 
@@ -32,6 +33,20 @@ class Payment(models.Model):
     transaction_id = models.CharField(max_length=100,null=True,blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['rental'],
+                condition=Q(payment_type='security_deposit'),
+                name='pay_one_deposit_rental_uniq'
+            ),
+            models.UniqueConstraint(
+                fields=['rental', 'due_date'],
+                condition=Q(payment_type='rent'),
+                name='pay_rent_rental_due_uniq'
+            )
+        ]
 
     def __str__(self):
         return f"{self.rental} - {self.payment_type} - {self.amount}"

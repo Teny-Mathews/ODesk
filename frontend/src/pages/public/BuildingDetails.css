@@ -1,0 +1,458 @@
+
+:root {
+    --building-green: #183629;
+    --building-green-dark: #10291F;
+    --building-white: #FFFFFF;
+    --building-cream: #FAF8F2;
+    --building-beige: #EAE2D5;
+    --building-text: #263B31;
+    --building-muted: #718078;
+    --building-border: #E8E9E3;
+}
+
+/* BUILDING DETAILS PAGE */
+
+.building-details-page {
+    background-color: var(--building-cream);
+}
+
+/* HERO */
+
+.building-details-hero {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+}
+
+.building-details-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.building-details-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    background: linear-gradient(
+        to top,
+        rgba(16, 41, 31, 0.92),
+        rgba(16, 41, 31, 0.05)
+    );
+}
+
+.building-details-hero-content {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 45px 30px;
+}
+
+.building-details-tag {
+    display: inline-block;
+    color: var(--building-green);
+    background-color: var(--building-cream);
+    padding: 8px 14px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.building-details-hero-content h1 {
+    color: var(--building-white);
+    font-size: 40px;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.building-details-hero-content p {
+    color: var(--building-white);
+    font-size: 15px;
+}
+
+.building-details-hero-content p span {
+    color: var(--building-beige);
+    margin-right: 6px;
+}
+
+/* CONTENT */
+
+.building-details-content {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 55px 30px;
+}
+
+.building-details-info {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    margin-bottom: 65px;
+}
+
+.building-details-section-tag {
+    display: inline-block;
+    color: var(--building-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.building-details-about h2,
+.building-offices-header h2 {
+    color: var(--building-green);
+    font-size: 29px;
+    font-weight: 750;
+    margin-bottom: 17px;
+}
+
+.building-details-about > p {
+    color: var(--building-muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ADDRESS */
+
+.building-details-address {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: var(--building-white);
+    border: 1px solid var(--building-border);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.building-details-address:hover {
+    border-color: var(--building-green);
+}
+
+.building-details-address h3 {
+    color: var(--building-green);
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.building-details-address p {
+    color: var(--building-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* SUMMARY */
+
+.building-details-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.building-summary-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 21px;
+    background-color: var(--building-white);
+    border: 1px solid var(--building-border);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.building-summary-item:hover {
+    border-color: var(--building-green);
+    transform: translateY(-2px);
+}
+
+.building-summary-item span {
+    color: var(--building-muted);
+    font-size: 14px;
+}
+
+.building-summary-item strong {
+    color: var(--building-green);
+    font-size: 18px;
+}
+
+/* OFFICE SECTION */
+
+.building-offices-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.building-offices-header h2 {
+    margin-bottom: 10px;
+}
+
+.building-offices-header p {
+    color: var(--building-muted);
+    font-size: 14px;
+}
+
+.building-available-count {
+    color: var(--building-green);
+    background-color: var(--building-beige);
+    padding: 9px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* OFFICES GRID */
+
+.building-offices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.building-office-card {
+    background-color: var(--building-white);
+    border: 1px solid var(--building-border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.building-office-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(24, 54, 41, 0.09);
+    border-color: rgba(24, 54, 41, 0.3);
+}
+
+/* OFFICE IMAGE */
+
+.building-office-image {
+    height: 190px;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--building-beige);
+}
+
+.building-office-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.building-office-card:hover .building-office-image img {
+    transform: scale(1.03);
+}
+
+/* OFFICE STATUS */
+
+.office-status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    width: fit-content;
+}
+
+.office-status-available {
+    background-color: var(--building-white);
+    color: var(--building-green);
+}
+
+.office-status-rented {
+    background-color: #FCE8E6;
+    color: #A12D25;
+}
+
+/* OFFICE CARD CONTENT */
+
+.building-office-card-content {
+    padding: 20px;
+}
+
+.building-office-card-content h3 {
+    color: var(--building-green);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.building-office-area {
+    color: var(--building-muted);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* OFFICE PRICE */
+
+.building-office-price {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 14px 0;
+    border-top: 1px solid var(--building-border);
+    margin-bottom: 15px;
+}
+
+.building-office-price strong {
+    color: var(--building-green);
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.building-office-price span {
+    color: var(--building-muted);
+    font-size: 12px;
+}
+
+/* OFFICE BUTTON */
+
+.building-office-button {
+    display: block;
+    padding: 11px 14px;
+    background-color: var(--building-green);
+    color: var(--building-white);
+    text-decoration: none;
+    text-align: center;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.building-office-button:hover {
+    background-color: var(--building-green-dark);
+    transform: translateY(-2px);
+}
+
+/* NO OFFICES */
+
+.building-no-offices {
+    padding: 40px 20px;
+    background-color: var(--building-white);
+    border: 1px solid var(--building-border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.building-no-offices h3 {
+    color: var(--building-green);
+    margin-bottom: 10px;
+}
+
+.building-no-offices p {
+    color: var(--building-muted);
+    font-size: 14px;
+}
+
+/* BACK LINK */
+
+.building-details-back {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px 60px;
+}
+
+.building-details-back a {
+    color: var(--building-green);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.building-details-back a:hover {
+    color: var(--building-green-dark);
+}
+
+/* NOT FOUND */
+
+.building-details-not-found {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    background-color: var(--building-cream);
+}
+
+.building-details-not-found h2 {
+    color: var(--building-green);
+}
+
+.building-details-not-found a {
+    color: var(--building-white);
+    background-color: var(--building-green);
+    padding: 11px 23px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.building-details-not-found a:hover {
+    background-color: var(--building-green-dark);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .building-details-info {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .building-offices-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .building-details-hero {
+        height: 320px;
+    }
+
+    .building-details-hero-content {
+        padding: 30px 20px;
+    }
+
+    .building-details-hero-content h1 {
+        font-size: 29px;
+    }
+
+    .building-details-content {
+        padding: 40px 18px;
+    }
+
+    .building-details-about h2,
+    .building-offices-header h2 {
+        font-size: 25px;
+    }
+
+    .building-offices-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .building-offices-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .building-office-image {
+        height: 200px;
+    }
+
+    .building-details-back {
+        padding: 0 18px 45px;
+    }
+}

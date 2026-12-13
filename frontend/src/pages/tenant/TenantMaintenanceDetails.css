@@ -1,0 +1,194 @@
+
+.tenant-maintenance-details-page {
+    padding: 24px;
+}
+
+.tenant-maintenance-details-header {
+    margin-bottom: 24px;
+}
+
+.tenant-maintenance-details-header h2 {
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+.tenant-maintenance-details-header p {
+    color: rgba(24, 54, 41, 0.74);
+}
+
+.tenant-maintenance-details-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(16, 41, 31, 0.04);
+}
+
+.tenant-maintenance-details-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(24, 54, 41, 0.24);
+}
+
+.tenant-maintenance-details-card-header h4 {
+    margin: 8px 0;
+    font-weight: 700;
+}
+
+.tenant-maintenance-details-card-header small {
+    color: rgba(24, 54, 41, 0.74);
+}
+
+.tenant-maintenance-details-category {
+    font-size: 13px;
+    color: rgba(24, 54, 41, 0.74);
+    text-transform: capitalize;
+}
+
+.tenant-maintenance-details-status {
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-maintenance-details-status.pending {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-maintenance-details-status.in-progress {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-maintenance-details-status.completed {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-maintenance-details-status.rejected {
+    background: rgba(24, 54, 41, 0.08);
+    color: #183629;
+}
+
+.tenant-maintenance-details-section {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(24, 54, 41, 0.24);
+}
+
+.tenant-maintenance-details-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.tenant-maintenance-details-section h5 {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.tenant-maintenance-details-description {
+    color: #183629;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+}
+
+.tenant-maintenance-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tenant-maintenance-details-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tenant-maintenance-details-grid span {
+    color: rgba(24, 54, 41, 0.74);
+    font-size: 14px;
+}
+
+.tenant-maintenance-details-grid strong {
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.tenant-maintenance-details-priority {
+    text-transform: capitalize;
+}
+
+.tenant-maintenance-details-priority.low {
+    color: #183629;
+}
+
+.tenant-maintenance-details-priority.medium {
+    color: #183629;
+}
+
+.tenant-maintenance-details-priority.high {
+    color: #183629;
+}
+
+.tenant-maintenance-details-priority.urgent {
+    color: #183629;
+}
+
+.tenant-maintenance-details-image {
+    max-width: 600px;
+}
+
+.tenant-maintenance-details-image img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 10px;
+    background: rgba(24, 54, 41, 0.04);
+}
+
+.tenant-maintenance-details-empty {
+    background: #FFFFFF;
+    border: 1px solid rgba(24, 54, 41, 0.24);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+}
+
+.tenant-maintenance-details-empty h4 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.tenant-maintenance-details-empty p {
+    color: rgba(24, 54, 41, 0.74);
+    margin-bottom: 20px;
+}
+
+@media (max-width: 576px) {
+    .tenant-maintenance-details-page {
+        padding: 16px;
+    }
+
+    .tenant-maintenance-details-card {
+        padding: 18px;
+    }
+
+    .tenant-maintenance-details-card-header {
+        flex-direction: column;
+    }
+
+    .tenant-maintenance-details-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}

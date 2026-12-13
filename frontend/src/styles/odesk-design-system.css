@@ -1,0 +1,917 @@
+/* ==========================================================================
+   ODESK UNIFIED DASHBOARD DESIGN SYSTEM
+   Strict palette:
+     - Forest Green:      #183629
+     - Dark Forest Green: #10291F
+     - White:             #FFFFFF
+     - Opacity variations of those three colors only
+   ========================================================================== */
+
+:root {
+    --odesk-green: #183629;
+    --odesk-green-dark: #10291F;
+    --odesk-white: #FFFFFF;
+
+    /* Opacity surface tokens */
+    --odesk-surface-page: rgba(24, 54, 41, 0.03);
+    --odesk-surface-subtle: rgba(24, 54, 41, 0.05);
+    --odesk-surface-tint: rgba(24, 54, 41, 0.08);
+    --odesk-surface-tint-strong: rgba(24, 54, 41, 0.14);
+
+    /* Opacity text tokens (on white) */
+    --odesk-text: #183629;
+    --odesk-text-secondary: rgba(24, 54, 41, 0.84);
+    --odesk-text-muted: rgba(24, 54, 41, 0.72);
+    --odesk-text-subtle: rgba(24, 54, 41, 0.56);
+
+    /* Opacity white tokens (on forest green) */
+    --odesk-on-dark: #FFFFFF;
+    --odesk-on-dark-muted: rgba(255, 255, 255, 0.8);
+    --odesk-on-dark-subtle: rgba(255, 255, 255, 0.62);
+    --odesk-on-dark-tint: rgba(255, 255, 255, 0.1);
+    --odesk-on-dark-tint-hover: rgba(255, 255, 255, 0.16);
+    --odesk-on-dark-border: rgba(255, 255, 255, 0.18);
+
+    /* Borders */
+    --odesk-border: rgba(24, 54, 41, 0.14);
+    --odesk-border-strong: rgba(24, 54, 41, 0.28);
+    --odesk-border-focus: #183629;
+
+    /* Shadows */
+    --odesk-shadow-sm: 0 2px 10px rgba(16, 41, 31, 0.05);
+    --odesk-shadow-md: 0 10px 26px rgba(16, 41, 31, 0.09);
+    --odesk-shadow-lg: 0 20px 44px rgba(16, 41, 31, 0.18);
+
+    /* Radii & Typography */
+    --odesk-radius-sm: 8px;
+    --odesk-radius-md: 12px;
+    --odesk-radius-lg: 16px;
+    --odesk-radius-pill: 999px;
+    --odesk-font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ==========================================================================
+   UNIFIED DASHBOARD SHELL (TENANT + OWNER)
+   ========================================================================== */
+
+.odesk-dashboard-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--odesk-surface-page);
+    color: var(--odesk-text);
+    font-family: var(--odesk-font-sans);
+}
+
+.odesk-dashboard-shell * {
+    box-sizing: border-box;
+}
+
+/* SIDEBAR */
+
+.odesk-sidebar {
+    width: 272px;
+    min-width: 272px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    background: var(--odesk-green);
+    color: var(--odesk-on-dark);
+    border-right: 1px solid var(--odesk-on-dark-border);
+    padding: 24px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 40;
+}
+
+.odesk-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.odesk-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.24);
+    border-radius: var(--odesk-radius-pill);
+}
+
+.odesk-sidebar-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 24px 6px;
+}
+
+.odesk-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--odesk-white);
+    flex-shrink: 0;
+}
+
+.odesk-brand-link--dark {
+    color: var(--odesk-green);
+}
+
+.odesk-brand-icon {
+    width: 38px;
+    height: 34px;
+    flex-shrink: 0;
+}
+
+.odesk-brand-wordmark {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.odesk-sidebar-close {
+    display: none;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--odesk-radius-sm);
+    border: 1px solid var(--odesk-on-dark-border);
+    background: transparent;
+    color: var(--odesk-white);
+    cursor: pointer;
+}
+
+/* USER CARD */
+
+.odesk-sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    margin-bottom: 24px;
+    background: var(--odesk-on-dark-tint);
+    border: 1px solid var(--odesk-on-dark-border);
+    border-radius: var(--odesk-radius-md);
+    min-width: 0;
+}
+
+.odesk-sidebar-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.odesk-sidebar-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.odesk-sidebar-user-info strong {
+    color: var(--odesk-white);
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.odesk-sidebar-user-info small {
+    color: var(--odesk-on-dark-muted);
+    font-size: 11.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* NAVIGATION */
+
+.odesk-sidebar-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.odesk-sidebar-label {
+    color: var(--odesk-on-dark-subtle);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0 0 8px 10px;
+}
+
+.odesk-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.odesk-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding: 10px 12px;
+    border-radius: var(--odesk-radius-sm);
+    border: 1px solid transparent;
+    color: var(--odesk-on-dark-muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.odesk-nav-item:hover {
+    background: var(--odesk-on-dark-tint);
+    color: var(--odesk-white);
+}
+
+.odesk-nav-item.active {
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    border-color: var(--odesk-white);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(16, 41, 31, 0.18);
+}
+
+.odesk-nav-item-icon {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+/* SIDEBAR BOTTOM */
+
+.odesk-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--odesk-on-dark-border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.odesk-logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    background: transparent;
+    color: var(--odesk-white);
+    border: 1px solid var(--odesk-on-dark-border);
+    border-radius: var(--odesk-radius-sm);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.odesk-logout-btn:hover {
+    background: var(--odesk-green-dark);
+    border-color: var(--odesk-white);
+}
+
+.odesk-sidebar-footer-note {
+    margin: 0;
+    color: var(--odesk-on-dark-subtle);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+/* WORKSPACE RIGHT COLUMN + UNIFIED HEADER */
+
+.odesk-workspace-column {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.odesk-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 70px;
+    padding: 0 32px;
+    background: var(--odesk-white);
+    border-bottom: 1px solid var(--odesk-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.odesk-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.odesk-topbar-menu-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--odesk-radius-sm);
+    border: 1px solid var(--odesk-border-strong);
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    cursor: pointer;
+}
+
+.odesk-topbar-mobile-brand {
+    display: none;
+}
+
+.odesk-topbar-portal-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: var(--odesk-radius-pill);
+    background: var(--odesk-surface-tint);
+    color: var(--odesk-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.odesk-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.odesk-topbar-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 12px 6px 6px;
+    border-radius: var(--odesk-radius-pill);
+    border: 1px solid var(--odesk-border);
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.odesk-topbar-profile-link:hover {
+    background: var(--odesk-surface-subtle);
+    border-color: var(--odesk-border-strong);
+}
+
+.odesk-topbar-profile-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.odesk-main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+    background: var(--odesk-surface-page);
+}
+
+.odesk-sidebar-backdrop {
+    display: none;
+}
+
+/* ==========================================================================
+   SHARED BUTTON SYSTEM
+   ========================================================================== */
+
+.odesk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: var(--odesk-radius-sm);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.odesk-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.odesk-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.odesk-btn-primary {
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+    border: 1.5px solid var(--odesk-green);
+}
+
+.odesk-btn-primary:hover:not(:disabled) {
+    background: var(--odesk-green-dark);
+    border-color: var(--odesk-green-dark);
+}
+
+.odesk-btn-secondary {
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    border: 1.5px solid var(--odesk-green);
+}
+
+.odesk-btn-secondary:hover:not(:disabled) {
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+}
+
+.odesk-btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: var(--odesk-radius-sm);
+    border: 1px solid var(--odesk-border-strong);
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.odesk-btn-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.odesk-btn-icon:hover:not(:disabled) {
+    background: var(--odesk-green);
+    border-color: var(--odesk-green);
+    color: var(--odesk-white);
+}
+
+/* ==========================================================================
+   SHARED DASHBOARD COMPONENTS (HEADERS, STATS, PANELS, ALERTS, SPINNER)
+   ========================================================================== */
+
+.odesk-overview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 26px;
+    padding: 28px 30px;
+    background: var(--odesk-white);
+    border: 1px solid var(--odesk-border);
+    border-radius: var(--odesk-radius-lg);
+    box-shadow: var(--odesk-shadow-sm);
+}
+
+.odesk-eyebrow {
+    display: block;
+    color: var(--odesk-text-subtle);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.odesk-overview-header h1 {
+    margin: 0 0 8px;
+    color: var(--odesk-green);
+    font-size: clamp(24px, 2.5vw, 30px);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.odesk-overview-header p {
+    margin: 0;
+    color: var(--odesk-text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* UNIFIED STAT CARDS */
+
+.odesk-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.odesk-stat-card {
+    background: var(--odesk-white);
+    border: 1px solid var(--odesk-border);
+    border-radius: var(--odesk-radius-md);
+    padding: 22px;
+    min-width: 0;
+    box-shadow: var(--odesk-shadow-sm);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.odesk-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--odesk-border-strong);
+    box-shadow: var(--odesk-shadow-md);
+}
+
+.odesk-stat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.odesk-stat-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 10px;
+    background: var(--odesk-surface-tint);
+    color: var(--odesk-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.odesk-stat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.odesk-stat-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--odesk-text-subtle);
+}
+
+.odesk-stat-title {
+    margin: 0 0 8px;
+    color: var(--odesk-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.odesk-stat-value {
+    margin: 0 0 8px;
+    color: var(--odesk-green);
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.odesk-stat-desc {
+    display: block;
+    color: var(--odesk-text-subtle);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* SHARED PANEL / CARD */
+
+.odesk-panel {
+    background: var(--odesk-white);
+    border: 1px solid var(--odesk-border);
+    border-radius: var(--odesk-radius-lg);
+    padding: 24px;
+    box-shadow: var(--odesk-shadow-sm);
+    min-width: 0;
+}
+
+.odesk-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.odesk-panel-header h2 {
+    margin: 0;
+    color: var(--odesk-green);
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+}
+
+.odesk-panel-header p {
+    margin: 6px 0 0;
+    color: var(--odesk-text-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+/* SHARED ALERTS */
+
+.odesk-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 18px;
+    margin-bottom: 22px;
+    background: var(--odesk-white);
+    border: 1px solid var(--odesk-border-strong);
+    border-left: 4px solid var(--odesk-green);
+    border-radius: var(--odesk-radius-md);
+    color: var(--odesk-green);
+    box-shadow: var(--odesk-shadow-sm);
+}
+
+.odesk-alert strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.odesk-alert p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--odesk-text-muted);
+}
+
+/* FALLBACK SPINNER & BOOTSTRAP-STYLE CLASS NORMALIZATION INSIDE DASHBOARDS */
+
+.odesk-dashboard-shell .spinner-border {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(24, 54, 41, 0.18);
+    border-top-color: var(--odesk-green);
+    border-radius: 50%;
+    animation: odesk-spin 0.75s linear infinite;
+}
+
+@keyframes odesk-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.odesk-dashboard-shell .btn,
+.odesk-dashboard-shell .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 17px;
+    border-radius: var(--odesk-radius-sm);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+    border: 1.5px solid var(--odesk-green);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.odesk-dashboard-shell .btn:hover,
+.odesk-dashboard-shell .btn-primary:hover {
+    background: var(--odesk-green-dark);
+    border-color: var(--odesk-green-dark);
+    color: var(--odesk-white);
+}
+
+.odesk-dashboard-shell .btn-outline-secondary,
+.odesk-dashboard-shell .btn-secondary {
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    border: 1.5px solid var(--odesk-green);
+}
+
+.odesk-dashboard-shell .btn-outline-secondary:hover,
+.odesk-dashboard-shell .btn-secondary:hover {
+    background: var(--odesk-green);
+    color: var(--odesk-white);
+}
+
+.odesk-dashboard-shell .alert {
+    padding: 14px 18px;
+    border-radius: var(--odesk-radius-md);
+    border: 1px solid var(--odesk-border-strong);
+    border-left: 4px solid var(--odesk-green);
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    margin-bottom: 18px;
+}
+
+/* FOCUS ACCESSIBILITY */
+
+.odesk-dashboard-shell a:focus-visible,
+.odesk-dashboard-shell button:focus-visible,
+.odesk-dashboard-shell input:focus-visible,
+.odesk-dashboard-shell select:focus-visible,
+.odesk-dashboard-shell textarea:focus-visible {
+    outline: 2px solid var(--odesk-green);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   UNIFIED TABLES, FORMS, SEARCH BARS, MODALS & STATUS LABELS IN DASHBOARDS
+   ========================================================================== */
+
+.odesk-main-content table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--odesk-white);
+    border: 1px solid var(--odesk-border);
+    border-radius: var(--odesk-radius-md);
+    overflow: hidden;
+}
+
+.odesk-main-content th {
+    background: var(--odesk-surface-subtle);
+    color: var(--odesk-green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--odesk-border);
+}
+
+.odesk-main-content td {
+    padding: 14px 16px;
+    color: var(--odesk-text-secondary);
+    font-size: 13.5px;
+    border-bottom: 1px solid var(--odesk-border);
+}
+
+.odesk-main-content tr:last-child td {
+    border-bottom: none;
+}
+
+.odesk-main-content tbody tr:hover {
+    background: var(--odesk-surface-page);
+}
+
+.odesk-main-content .form-control,
+.odesk-main-content .form-select {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid var(--odesk-border-strong);
+    border-radius: var(--odesk-radius-sm);
+    background: var(--odesk-white);
+    color: var(--odesk-green);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.odesk-main-content .form-control:focus,
+.odesk-main-content .form-select:focus {
+    border-color: var(--odesk-green);
+    box-shadow: 0 0 0 3px rgba(24, 54, 41, 0.12);
+    outline: none;
+}
+
+.odesk-main-content .form-label {
+    display: block;
+    color: var(--odesk-green);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.odesk-sidebar a:focus-visible,
+.odesk-sidebar button:focus-visible {
+    outline: 2px solid var(--odesk-white);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   RESPONSIVE SHELL
+   ========================================================================== */
+
+@media (max-width: 1150px) {
+    .odesk-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .odesk-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        z-index: 60;
+    }
+
+    .odesk-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .odesk-sidebar-close {
+        display: inline-flex;
+    }
+
+    .odesk-sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(16, 41, 31, 0.55);
+        z-index: 50;
+    }
+
+    .odesk-topbar {
+        padding: 0 20px;
+    }
+
+    .odesk-topbar-menu-btn {
+        display: inline-flex;
+    }
+
+    .odesk-topbar-mobile-brand {
+        display: inline-flex;
+    }
+
+    .odesk-topbar-portal-tag {
+        display: none;
+    }
+
+    .odesk-main-content {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .odesk-overview-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 20px;
+    }
+
+    .odesk-overview-header .odesk-btn {
+        width: 100%;
+    }
+
+    .odesk-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .odesk-topbar {
+        padding: 0 16px;
+        height: 64px;
+    }
+
+    .odesk-topbar-actions .odesk-btn-secondary {
+        display: none;
+    }
+
+    .odesk-main-content {
+        padding: 18px 14px;
+    }
+}
